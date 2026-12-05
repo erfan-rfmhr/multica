@@ -35,6 +35,20 @@ function mount(initial = "09:30", props: Partial<TimeInputProps> = {}) {
 }
 
 describe("TimeInput keyboard editing", () => {
+  it("accepts mobile text changes without digit keydown events", () => {
+    const h = mount();
+    act(() => h.hour.focus());
+    fireEvent.change(h.hour, { target: { value: "۱" } });
+    expect(h.value()).toBe("01:30");
+    expect(h.hour).toHaveProperty("selectionStart", 0);
+    expect(h.hour).toHaveProperty("selectionEnd", 2);
+    fireEvent.change(h.hour, { target: { value: "۵" } });
+    expect(h.value()).toBe("15:30");
+    expect(h.minute()).toHaveFocus();
+    fireEvent.change(h.minute(), { target: { value: "۴۵" } });
+    expect(h.value()).toBe("15:45");
+  });
+
   it.each([
     ["Persian", "۱", "۵", "۴", "۵"],
     ["Arabic-Indic", "١", "٥", "٤", "٥"],

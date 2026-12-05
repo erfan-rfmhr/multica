@@ -82,6 +82,17 @@ const SegmentInput = React.forwardRef<HTMLInputElement, SegmentInputProps>(funct
   // rather than read back from `value`, so an owner that clamps the value
   // between the two keystrokes cannot corrupt the number being typed.
   const [pendingFirst, setPendingFirst] = React.useState<string | null>(null);
+  const inputRef = React.useRef<HTMLInputElement>(null);
+  React.useImperativeHandle(ref, () => inputRef.current!, []);
+
+  // Some mobile keyboards report a text change without a digit keydown.
+  // Select the padded first digit after React paints it, so the next native
+  // insertion replaces the segment instead of being blocked by maxLength.
+  React.useLayoutEffect(() => {
+    if (pendingFirst !== null && document.activeElement === inputRef.current) {
+      inputRef.current?.select();
+    }
+  }, [pendingFirst, value]);
 
   React.useEffect(() => {
     if (pendingFirst === null) return;
@@ -134,7 +145,7 @@ const SegmentInput = React.forwardRef<HTMLInputElement, SegmentInputProps>(funct
 
   return (
     <input
-      ref={ref}
+      ref={inputRef}
       data-slot={slot}
       // Caller-gated: only set when the user just switched into this control,
       // never on first mount (see TimeInput's autoFocus doc).
@@ -145,8 +156,22 @@ const SegmentInput = React.forwardRef<HTMLInputElement, SegmentInputProps>(funct
       value={value}
       disabled={disabled}
       aria-label={ariaLabel}
-      onChange={() => {
-        // Fully controlled by keydown; ignore native onChange.
+      onChange={(event) => {
+        const digits = Array.from(event.currentTarget.value, digitKey).filter(
+          (digit): digit is string => digit !== null,
+        ).join("");
+        if (!digits) {
+          onValueChange(pad2(clearTo ?? min));
+          setPendingFirst(null);
+        } else if (digits.length >= 2 || pendingFirst !== null) {
+          const next = digits.length >= 2 ? digits : pendingFirst + digits;
+          onValueChange(getValidNumber(next, { max, min }));
+          setPendingFirst(null);
+          onRightFocus?.();
+        } else {
+          onValueChange(getValidNumber(digits, { max, min }));
+          setPendingFirst(digits);
+        }
       }}
       onKeyDown={handleKeyDown}
       onFocus={(e) => e.currentTarget.select()}
