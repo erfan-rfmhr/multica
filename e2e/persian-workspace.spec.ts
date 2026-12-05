@@ -254,3 +254,45 @@ test("Persian Inbox actions and context menu use the trailing side", async ({ pa
     await api.cleanup();
   }
 });
+
+for (const width of [390, 1440]) {
+  test(`Persian table keeps pinned columns stable while scrolling at ${width}px`, async ({ page, context, baseURL }) => {
+    if (!baseURL) throw new Error("A base URL is required");
+    const api = await createTestApi();
+    try {
+      const [workspace] = await api.getWorkspaces();
+      await api.createIssue("بررسی جدول RTL");
+      await page.setViewportSize({ width, height: 844 });
+      await context.addCookies([{ name: "multica-locale", value: "fa", url: baseURL }]);
+      await page.addInitScript((token) => {
+        localStorage.setItem("multica_token", token);
+        localStorage.setItem("multica:chat:isOpen", "false");
+      }, api.getToken()!);
+      await page.goto(`/${workspace.slug}/issues`, { waitUntil: "domcontentloaded" });
+      await page.getByRole("button", { name: "Display", exact: true }).click({ timeout: 30000 });
+      const popover = page.locator('[data-slot="popover-content"]');
+      const tableToggle = popover.getByRole("button", { name: "Table", exact: true });
+      await tableToggle.click();
+      await expect(tableToggle).toHaveAttribute("aria-pressed", "true");
+      await page.keyboard.press("Escape");
+      const edge = page.locator('thead th[data-pinned-edge]');
+      await expect(edge).toBeVisible({ timeout: 30000 });
+      const scroller = edge.locator('xpath=ancestor::div[contains(@class,"overflow-auto")][1]');
+      const before = await edge.boundingBox();
+      expect(before).not.toBeNull();
+      await scroller.evaluate((el) => { el.scrollLeft = -400; });
+      await expect.poll(() => scroller.evaluate((el) => el.scrollLeft)).toBeLessThan(0);
+      const after = await edge.boundingBox();
+      expect(after).not.toBeNull();
+      expect(Math.abs(after!.x - before!.x)).toBeLessThan(1);
+      await expect(page.locator('[data-slot="data-table-pinned-shadow"]')).toBeVisible();
+      const handle = edge.getByRole("separator");
+      const beforeWidth = (await edge.boundingBox())!.width;
+      await handle.focus();
+      await page.keyboard.press("ArrowLeft");
+      await expect.poll(async () => (await edge.boundingBox())!.width).toBeGreaterThan(beforeWidth);
+    } finally {
+      await api.cleanup();
+    }
+  });
+}
