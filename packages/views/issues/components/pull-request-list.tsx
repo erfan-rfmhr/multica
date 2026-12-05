@@ -80,7 +80,7 @@ export function PullRequestList({
     return <p className="text-label text-muted-foreground px-2">{t(($) => $.detail.pull_requests_loading)}</p>;
   }
   if (isError) {
-    return <button type="button" className="flex min-h-8 w-full items-center rounded-md px-2 py-1.5 text-left text-label text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring" onClick={() => void refetch()}>
+    return <button type="button" className="flex min-h-8 w-full items-center rounded-md px-2 py-1.5 text-start text-label text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring" onClick={() => void refetch()}>
       {t(($) => $.detail.section_load_failed_retry)}
     </button>;
   }
@@ -126,7 +126,7 @@ export function PullRequestList({
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="block w-full rounded-md px-2 py-2 text-left text-label text-muted-foreground hover:bg-accent/50 hover:text-foreground transition-colors"
+            className="block w-full rounded-md px-2 py-2 text-start text-label text-muted-foreground hover:bg-accent/50 hover:text-foreground transition-colors"
           >
             {expanded
               ? t(($) => $.detail.pull_request_card_show_less)
@@ -217,7 +217,7 @@ function PullRequestRowMenu({ pr, actions }: { pr: GitHubPullRequest; actions: R
             variant="ghost"
             size="icon-xs"
             label={t(($) => $.pr_automation.row_menu)}
-            className="absolute top-0.5 right-0 opacity-0 group-hover/pr:opacity-100 group-has-[:focus-visible]/pr:opacity-100 data-popup-open:opacity-100 [@media(pointer:coarse)]:opacity-100"
+            className="absolute top-0.5 end-0 opacity-0 group-hover/pr:opacity-100 group-has-[:focus-visible]/pr:opacity-100 data-popup-open:opacity-100 [@media(pointer:coarse)]:opacity-100"
           >
             <MoreHorizontal />
           </IconButton>
@@ -447,7 +447,7 @@ function PullRequestRow({
         >
           <StateIcon className={cn("mt-px size-3.5 shrink-0", cfg.className)} />
           <div className="min-w-0 flex-1">
-            <p className={cn("truncate text-label font-medium", actions ? "pr-5" : null)}>
+            <p className={cn("truncate text-label font-medium", actions ? "pe-5" : null)}>
               {stripIssueKeyFromTitle(pr.title, identifier)}
             </p>
             <div className="mt-1 flex items-center gap-2">
@@ -559,7 +559,7 @@ function VerdictPill({
       data-testid="pull-request-verdict"
       title={title ?? pill.title}
       className={cn(
-        inline ? null : "ml-auto",
+        inline ? null : "ms-auto",
         "inline-flex h-4.5 shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-1.5 text-micro font-medium tabular-nums",
         TONE_CLASS[pill.tone],
         stale ? "opacity-60" : null,
@@ -599,7 +599,7 @@ function PullRequestProblems({
         </li>
       ))}
       {remaining > 0 ? (
-        <li className="py-px pl-4.5 text-muted-foreground">
+        <li className="py-px ps-4.5 text-muted-foreground">
           {t(($) => $.detail.pull_request_checks_more, { count: remaining })}
         </li>
       ) : null}

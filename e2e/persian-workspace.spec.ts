@@ -143,3 +143,31 @@ test("Persian language settings remain usable on a narrow phone", async ({ page,
     await api.cleanup();
   }
 });
+
+test("Persian issue list and display controls fit on a narrow phone", async ({ page, context, baseURL }) => {
+  if (!baseURL) throw new Error("A base URL is required");
+  const api = await createTestApi();
+  try {
+    const [workspace] = await api.getWorkspaces();
+    if (!workspace) throw new Error("A workspace is required");
+    const title = "بررسی MULT-123";
+    const issue = await api.createIssue(title);
+    await page.setViewportSize({ width: 320, height: 844 });
+    await context.addCookies([{ name: "multica-locale", value: "fa", url: baseURL }]);
+    await page.addInitScript((token) => localStorage.setItem("multica_token", token), api.getToken()!);
+    await page.goto(`/${workspace.slug}/issues`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: "Display", exact: true }).click({ timeout: 20000 });
+    const popup = page.locator('[data-slot="popover-content"]');
+    const list = popup.getByRole("button", { name: "List", exact: true });
+    await list.click();
+    await expect(list).toHaveAttribute("aria-pressed", "true");
+    await page.keyboard.press("Escape");
+    const row = page.locator('[data-slot="issue-list-row"]').filter({ hasText: title });
+    await expect(row).toBeVisible();
+    await expect(row.getByText(title, { exact: true })).toHaveCSS("direction", "rtl");
+    await expect(row.getByText(issue.identifier, { exact: true })).toHaveCSS("direction", "ltr");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  } finally {
+    await api.cleanup();
+  }
+});

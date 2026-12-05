@@ -293,7 +293,7 @@ export function IssueViewHeader({
         <DropdownMenuItem disabled title={t(($) => $.views.set_by_view)}>
           <Users className="size-3.5" />
           <span className="flex-1">{fixedScope.label}</span>
-          <span className="ml-3 text-caption font-medium text-muted-foreground">{fixedScope.value}</span>
+          <span className="ms-3 text-caption font-medium text-muted-foreground">{fixedScope.value}</span>
         </DropdownMenuItem>
       );
     }
@@ -595,7 +595,7 @@ export function IssueViewHeader({
           )}
           {trailing && (
             <>
-              <Separator orientation="vertical" className="ml-1 data-vertical:h-4 data-vertical:self-center" />
+              <Separator orientation="vertical" className="ms-1 data-vertical:h-4 data-vertical:self-center" />
               {trailing}
             </>
           )}
@@ -689,7 +689,7 @@ function ViewSetupBar({
         <span className="px-1 text-caption text-muted-foreground">{t(($) => $.views.setup_hint)}</span>
       )}
       {dirty && (
-        <span className="ml-auto flex items-center gap-1.5">
+        <span className="ms-auto flex items-center gap-1.5">
           {chips.length > 0 && (
             <Button variant="ghost" size="xs" className="text-muted-foreground" onClick={onClear}>
               {t(($) => $.filters.chip_clear)}
@@ -726,7 +726,7 @@ function ScopeSub<T extends string>({
         <span className="flex-1">{label}</span>
         <span
           className={cn(
-            "ml-3 text-caption font-medium",
+            "ms-3 text-caption font-medium",
             active ? "text-primary" : "text-muted-foreground",
           )}
         >
@@ -770,7 +770,7 @@ function SaveSplitButton({
   const { t } = useT("issues");
   return (
     <span className="flex items-center">
-      <Button size="sm" className="h-7 rounded-r-none px-2.5" onClick={onSave}>
+      <Button size="sm" className="h-7 rounded-e-none px-2.5" onClick={onSave}>
         {t(($) => $.views.save)}
       </Button>
       <DropdownMenu>
@@ -778,7 +778,7 @@ function SaveSplitButton({
           render={
             <Button
               size="sm"
-              className="h-7 w-6 rounded-l-none border-l border-primary-foreground/20 px-0"
+              className="h-7 w-6 rounded-s-none border-s border-primary-foreground/20 px-0"
               aria-label={t(($) => $.views.save_options)}
             />
           }
