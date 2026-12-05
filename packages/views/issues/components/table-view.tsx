@@ -626,7 +626,7 @@ export function TableIssueSearch({
     <div className="relative w-56 shrink-0">
       <Search
         aria-hidden
-        className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground"
+        className="pointer-events-none absolute start-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground"
       />
       <Input
         type="text"
@@ -636,7 +636,7 @@ export function TableIssueSearch({
         onChange={(event) => onChange(event.target.value)}
         aria-label={placeholder}
         placeholder={placeholder}
-        className="h-7 pl-7 pr-7 text-caption"
+        className="h-7 px-7 text-caption"
       />
       {value && (
         <IconButton
@@ -646,7 +646,7 @@ export function TableIssueSearch({
           label={clearLabel}
           tooltipSide="bottom"
           onClick={() => onChange("")}
-          className="absolute right-0.5 top-0.5 text-muted-foreground"
+          className="absolute end-0.5 top-0.5 text-muted-foreground"
         >
           <X className="size-3" />
         </IconButton>

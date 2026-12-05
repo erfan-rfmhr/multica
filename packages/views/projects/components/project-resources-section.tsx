@@ -919,7 +919,7 @@ function AddRepositoryPanel({
   return (
     <div className="space-y-2">
       <div className="relative">
-        <InputIcon className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+        <InputIcon className="pointer-events-none absolute start-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
         <input
           type="text"
           value={query}
@@ -934,7 +934,7 @@ function AddRepositoryPanel({
           spellCheck={false}
           aria-label={t(($) => $.resources.repos_input_placeholder)}
           placeholder={t(($) => $.resources.repos_input_placeholder)}
-          className="h-8 w-full rounded-md border bg-transparent pl-7 pr-2 text-caption outline-none placeholder:text-muted-foreground focus-visible:ring-1 focus-visible:ring-ring"
+          className="h-8 w-full rounded-md border bg-transparent ps-7 pe-2 text-caption outline-none placeholder:text-muted-foreground focus-visible:ring-1 focus-visible:ring-ring"
         />
       </div>
       {isUrl ? (
@@ -985,7 +985,7 @@ function AddRepositoryPanel({
                     if (isDisabled) return;
                     void onAttach(repo.url);
                   }}
-                  className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-caption text-left hover:bg-accent transition-colors aria-disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:hover:bg-transparent"
+                  className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-caption text-start hover:bg-accent transition-colors aria-disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:hover:bg-transparent"
                 >
                   <FolderGit className="size-3.5 shrink-0" />
                   <span className="min-w-0 flex-1">
