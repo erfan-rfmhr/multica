@@ -144,6 +144,7 @@ describe("cancelReasonLabel", () => {
   it("localizes a generic system cancellation in every supported locale", () => {
     const expected: Record<SupportedLocale, string> = {
       en: "Cancelled by the system",
+      fa: "Cancelled by the system",
       "zh-Hans": "已由系统取消",
       "zh-Hant": "已由系統取消",
       ja: "システムによってキャンセルされました",

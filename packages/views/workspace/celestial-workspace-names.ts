@@ -2,7 +2,7 @@ import type { SupportedLocale } from "@multica/core/i18n";
 
 export interface CelestialWorkspaceName {
   slugBase: string;
-  names: Record<SupportedLocale, string>;
+  names: { en: string } & Partial<Record<SupportedLocale, string>>;
 }
 
 export const CELESTIAL_WORKSPACE_NAMES = [
@@ -1406,4 +1406,4 @@ export const CELESTIAL_WORKSPACE_NAMES = [
       "pt-BR": "Galáxia do Redemoinho",
     },
   },
-] as const satisfies readonly CelestialWorkspaceName[];
+] satisfies readonly CelestialWorkspaceName[];

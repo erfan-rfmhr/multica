@@ -25,6 +25,7 @@ const CONTENT_LANG_BY_LOCALE: Record<SupportedLocale, ContentLang> = {
   es: "en",
   ru: "en",
   "pt-BR": "en",
+  fa: "en",
 };
 
 /**

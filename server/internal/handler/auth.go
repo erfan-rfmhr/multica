@@ -65,6 +65,7 @@ const (
 // validation an arbitrary string would persist and echo to every device.
 var supportedLanguages = map[string]struct{}{
 	"en":      {},
+	"fa":      {},
 	"zh-Hans": {},
 	"zh-Hant": {},
 	"ko":      {},

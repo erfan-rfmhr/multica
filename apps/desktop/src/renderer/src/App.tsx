@@ -60,6 +60,7 @@ import {
 // (`html[lang|="ja"]`) can take effect.
 const HTML_LANG: Record<SupportedLocale, string> = {
   en: "en",
+  fa: "fa",
   "zh-Hans": "zh-CN",
   "zh-Hant": "zh-TW",
   ko: "ko-KR",
@@ -568,7 +569,7 @@ export default function App() {
   );
   const locale = useMemo(() => pickLocale(localeAdapter), [localeAdapter]);
   const resources = useMemo(
-    () => ({ [locale]: RESOURCES[locale] }),
+    () => locale === "fa" ? { en: RESOURCES.en, fa: RESOURCES.fa } : { [locale]: RESOURCES[locale] },
     [locale],
   );
 

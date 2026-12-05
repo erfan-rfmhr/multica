@@ -21,7 +21,8 @@ const localeCache = new Map<SupportedLocale, LocaleResources>();
 function loadLocale(locale: SupportedLocale): LocaleResources {
   let resources = localeCache.get(locale);
   if (!resources) {
-    resources = Object.fromEntries(namespaces.map((filename) => [
+    const localeNamespaces = locale === "fa" ? readdirSync(join(localesDir, locale)).filter((name) => name.endsWith(".json")) : namespaces;
+    resources = Object.fromEntries(localeNamespaces.map((filename) => [
       filename.slice(0, -5),
       JSON.parse(readFileSync(join(localesDir, locale, filename), "utf8")),
     ]));
