@@ -385,6 +385,16 @@ test("Persian expanded rich table controls fit on a narrow phone", async ({ page
     const table = page.locator(".rich-table").first();
     await expect(table).toBeVisible({ timeout: 30000 });
     await table.hover();
+    const firstHeader = table.locator("th").first();
+    const resizeHandle = table.getByRole("separator").first();
+    const headerBox = await firstHeader.boundingBox();
+    const handleBox = await resizeHandle.boundingBox();
+    expect(headerBox).not.toBeNull();
+    expect(handleBox).not.toBeNull();
+    expect(Math.abs(handleBox!.x + handleBox!.width / 2 - headerBox!.x)).toBeLessThan(2);
+    await resizeHandle.focus();
+    await page.keyboard.press("ArrowLeft");
+    await expect.poll(async () => (await firstHeader.boundingBox())!.width).toBeGreaterThan(headerBox!.width);
     await page.getByRole("button", { name: "Expand table", exact: true }).click();
     const dialog = page.getByRole("dialog", { name: "Table", exact: true });
     const search = dialog.getByRole("searchbox", { name: "Filter rows" });

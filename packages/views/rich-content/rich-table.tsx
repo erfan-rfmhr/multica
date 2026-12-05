@@ -278,12 +278,14 @@ function measureEdges(wrapper: HTMLElement, table: HTMLTableElement): ColumnEdge
   const originX = box.left + wrapper.clientLeft - wrapper.scrollLeft;
   const originY = box.top + wrapper.clientTop - wrapper.scrollTop;
   const row = cells[0]!.parentElement!.getBoundingClientRect();
+  const rtl = getComputedStyle(wrapper).direction === "rtl";
   return {
     // Centred on the edge, except the last, which stays inside the scroll box:
     // overhanging it would add a few pixels of horizontal scroll to every table.
     lefts: cells.map((cell, i) => {
-      const right = Math.round(cell.getBoundingClientRect().right - originX);
-      return i === cells.length - 1 ? right - HANDLE_WIDTH : right - HANDLE_WIDTH / 2;
+      const rect = cell.getBoundingClientRect();
+      const edge = Math.round((rtl ? rect.left : rect.right) - originX);
+      return i === cells.length - 1 ? edge - (rtl ? 0 : HANDLE_WIDTH) : edge - HANDLE_WIDTH / 2;
     }),
     top: Math.round(row.top - originY),
     headerHeight: Math.round(row.height),
@@ -388,12 +390,16 @@ export function RichTableFrame({ model, getMarkdown, tableRef: onTable, children
   }, [syncEdges]);
 
   const [overflow, setOverflow] = useState({ start: false, end: false });
+  const [isRtl, setIsRtl] = useState(false);
   useEffect(() => {
     const wrapper = wrapperRef.current;
     if (!wrapper) return;
     const sync = () => {
-      const start = wrapper.scrollLeft > 0;
-      const end = wrapper.scrollLeft + wrapper.clientWidth < wrapper.scrollWidth - 1;
+      const rtl = getComputedStyle(wrapper).direction === "rtl";
+      const scrolled = Math.abs(wrapper.scrollLeft);
+      const start = scrolled > 0;
+      const end = scrolled + wrapper.clientWidth < wrapper.scrollWidth - 1;
+      setIsRtl(rtl);
       setOverflow((prev) => (prev.start === start && prev.end === end ? prev : { start, end }));
     };
     sync();
@@ -428,6 +434,7 @@ export function RichTableFrame({ model, getMarkdown, tableRef: onTable, children
         event.stopPropagation();
 
         const startX = event.clientX;
+        const direction = getComputedStyle(handle).direction === "rtl" ? -1 : 1;
         const { pointerId } = event;
         const table = tableRef.current;
         const badge = handle.querySelector<HTMLElement>("[data-width-badge]");
@@ -444,7 +451,7 @@ export function RichTableFrame({ model, getMarkdown, tableRef: onTable, children
             if (table) handle.style.height = `${table.offsetHeight}px`;
             setDragging(true);
           }
-          const width = clampWidth((base[index] ?? 0) + delta);
+          const width = clampWidth((base[index] ?? 0) + delta * direction);
           latest = base.map((w, i) => (i === index ? width : w));
           if (badge) badge.textContent = `${width}px`;
           setWidths(latest);
@@ -488,7 +495,8 @@ export function RichTableFrame({ model, getMarkdown, tableRef: onTable, children
         if (index < 0) return;
         event.preventDefault();
         const step = event.shiftKey ? KEYBOARD_STEP_LARGE : KEYBOARD_STEP;
-        const delta = event.key === "ArrowRight" ? step : -step;
+        const direction = getComputedStyle(event.currentTarget).direction === "rtl" ? -1 : 1;
+        const delta = (event.key === "ArrowRight" ? step : -step) * direction;
         commit(baseWidths().map((w, i) => (i === index ? clampWidth(w + delta) : w)));
       },
     };
@@ -596,19 +604,19 @@ export function RichTableFrame({ model, getMarkdown, tableRef: onTable, children
           aria-hidden
           data-overflow-shadow={overflow.start ? "start" : undefined}
           className={cn(
-            "pointer-events-none absolute inset-y-px left-px w-3 rounded-l-[var(--radius)] transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
+            "pointer-events-none absolute inset-y-px start-px w-3 rounded-s-[var(--radius)] transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
             overflow.start ? "opacity-100" : "opacity-0",
           )}
-          style={{ background: `linear-gradient(to right, ${SCROLL_SHADOW}, transparent)` }}
+          style={{ background: `linear-gradient(to ${isRtl ? "left" : "right"}, ${SCROLL_SHADOW}, transparent)` }}
         />
         <div
           aria-hidden
           data-overflow-shadow={overflow.end ? "end" : undefined}
           className={cn(
-            "pointer-events-none absolute inset-y-px right-px w-3 rounded-r-[var(--radius)] transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
+            "pointer-events-none absolute inset-y-px end-px w-3 rounded-e-[var(--radius)] transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
             overflow.end ? "opacity-100" : "opacity-0",
           )}
-          style={{ background: `linear-gradient(to left, ${SCROLL_SHADOW}, transparent)` }}
+          style={{ background: `linear-gradient(to ${isRtl ? "right" : "left"}, ${SCROLL_SHADOW}, transparent)` }}
         />
       </div>
       {expanded && (

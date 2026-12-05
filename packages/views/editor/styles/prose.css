@@ -497,8 +497,8 @@
 }
 
 .rich-text-editor .rich-table-resize-handle[data-edge="end"]::after {
-  left: auto;
-  right: 0;
+  inset-inline-start: auto;
+  inset-inline-end: 0;
 }
 
 .rich-text-editor .rich-table-resize-handle:hover::after,
