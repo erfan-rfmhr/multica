@@ -171,3 +171,34 @@ test("Persian issue list and display controls fit on a narrow phone", async ({ p
     await api.cleanup();
   }
 });
+
+test("Persian search controls keep their logical order on a narrow phone", async ({ page, context, baseURL }) => {
+  if (!baseURL) throw new Error("A base URL is required");
+  const api = await createTestApi();
+  try {
+    const [workspace] = await api.getWorkspaces();
+    if (!workspace) throw new Error("A workspace is required");
+    await page.setViewportSize({ width: 320, height: 844 });
+    await context.addCookies([{ name: "multica-locale", value: "fa", url: baseURL }]);
+    await page.addInitScript((token) => localStorage.setItem("multica_token", token), api.getToken()!);
+    await page.goto(`/${workspace.slug}/agents`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: "Search agents" }).click({ timeout: 20000 });
+    const field = page.getByRole("textbox", { name: "Search agents" });
+    await field.fill("agent");
+    const group = page.locator('[data-slot="input-group"]').filter({ has: field });
+    const start = group.locator('[data-align="inline-start"]');
+    const end = group.locator('[data-align="inline-end"]');
+    await expect(end.getByRole("button", { name: "Clear search" })).toBeVisible();
+    const startBox = await start.boundingBox();
+    const endBox = await end.boundingBox();
+    expect(startBox).not.toBeNull();
+    expect(endBox).not.toBeNull();
+    expect(startBox!.x).toBeGreaterThan(endBox!.x);
+    expect(endBox!.x).toBeGreaterThanOrEqual(0);
+    expect(startBox!.x + startBox!.width).toBeLessThanOrEqual(320);
+    await end.getByRole("button", { name: "Clear search" }).click();
+    await expect(field).toBeHidden();
+  } finally {
+    await api.cleanup();
+  }
+});
