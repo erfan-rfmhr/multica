@@ -46,7 +46,7 @@ interface BreadcrumbHeaderProps {
 export function BreadcrumbHeader({ segments, leaf, actions, leading, className }: BreadcrumbHeaderProps) {
   return (
     <PageHeader leading={leading} className={cn("bg-background text-body", className)}>
-      <div className="flex flex-1 items-center gap-1.5 min-w-0">
+      <div className="flex flex-1 items-center gap-1.5 min-w-0 overflow-hidden">
         {segments.map((segment) => (
           <Fragment key={segment.href}>
             <AppLink

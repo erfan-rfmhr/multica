@@ -516,9 +516,9 @@ export function AgentDetailPage({ agentId }: AgentDetailPageProps) {
         <Settings2 />
       </IconButton>
       {!isArchived && canAssign.allowed && (
-        <Button type="button" size="sm" onClick={handleAssign}>
+        <Button type="button" size="sm" onClick={handleAssign} aria-label={t(($) => $.detail.assign_work)}>
           <Plus />
-          {t(($) => $.detail.assign_work)}
+          <span className="max-sm:sr-only">{t(($) => $.detail.assign_work)}</span>
         </Button>
       )}
       <DropdownMenu>

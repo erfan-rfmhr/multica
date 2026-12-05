@@ -411,3 +411,51 @@ test("Persian expanded rich table controls fit on a narrow phone", async ({ page
     await api.cleanup();
   }
 });
+
+test("Persian agent settings remain usable on a narrow phone", async ({ page, context, baseURL }) => {
+  if (!baseURL) throw new Error("A base URL is required");
+  const api = await createTestApi();
+  const db = new pg.Client(process.env.DATABASE_URL ?? "postgres://multica:multica@localhost:5432/multica?sslmode=disable");
+  await db.connect();
+  let runtimeId: string | undefined;
+  let agentId: string | undefined;
+  try {
+    const [workspace] = await api.getWorkspaces();
+    const user = await db.query('SELECT id FROM "user" WHERE email = $1', [api.getEmail()]);
+    const runtime = await db.query(
+      `INSERT INTO agent_runtime (workspace_id, daemon_id, name, runtime_mode, provider, status, device_info, metadata, last_seen_at)
+       VALUES ($1, NULL, 'RTL test runtime', 'cloud', 'e2e_agent_runtime', 'online', 'RTL test', '{}'::jsonb, now()) RETURNING id`,
+      [workspace.id],
+    );
+    runtimeId = runtime.rows[0].id;
+    const agent = await db.query(
+      `INSERT INTO agent (workspace_id, name, description, runtime_mode, runtime_config, runtime_id, visibility, max_concurrent_tasks, owner_id)
+       VALUES ($1, 'عامل آزمایشی', '', 'cloud', '{}'::jsonb, $2, 'workspace', 1, $3) RETURNING id`,
+      [workspace.id, runtimeId, user.rows[0].id],
+    );
+    agentId = agent.rows[0].id;
+    await page.setViewportSize({ width: 320, height: 844 });
+    await context.addCookies([{ name: "multica-locale", value: "fa", url: baseURL }]);
+    await page.addInitScript((token) => localStorage.setItem("multica_token", token), api.getToken()!);
+    await page.goto(`/${workspace.slug}/agents/${agentId}`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: "Settings", exact: true }).first().click({ timeout: 30000 });
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    const box = await dialog.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(320);
+    const nav = dialog.getByRole("navigation", { name: "Agent section" });
+    await expect(nav).toBeVisible();
+    const general = nav.getByRole("tab", { name: "General", exact: true });
+    await general.click();
+    await expect(general).toHaveAttribute("aria-selected", "true");
+    await expect(dialog.getByRole("button", { name: "Close", exact: true })).toBeInViewport();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  } finally {
+    if (agentId) await db.query("DELETE FROM agent WHERE id = $1", [agentId]);
+    if (runtimeId) await db.query("DELETE FROM agent_runtime WHERE id = $1", [runtimeId]);
+    await db.end();
+    await api.cleanup();
+  }
+});
