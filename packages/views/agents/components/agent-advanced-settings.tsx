@@ -198,7 +198,7 @@ export function AgentAdvancedSettings({
         }}
       >
         <DialogContent className="flex h-[min(85%,52rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-5xl">
-          <DialogHeader className="shrink-0 gap-1 border-b px-5 py-4 pr-12">
+          <DialogHeader className="shrink-0 gap-1 border-b px-5 py-4 pe-12">
             <DialogTitle>{t(($) => $.detail.settings)}</DialogTitle>
             <DialogDescription className="truncate">{agent.name}</DialogDescription>
           </DialogHeader>
@@ -207,7 +207,7 @@ export function AgentAdvancedSettings({
               is a horizontal strip above the content. */}
           <div className="flex min-h-0 flex-1 flex-col md:flex-row">
             <nav
-              className="shrink-0 overflow-x-auto border-b px-3 py-2 md:w-48 md:overflow-y-auto md:border-b-0 md:border-r md:py-3"
+              className="shrink-0 overflow-x-auto border-b px-3 py-2 md:w-48 md:overflow-y-auto md:border-b-0 md:border-e md:py-3"
               aria-label={t(($) => $.tabs.section_navigation_aria)}
             >
               <div className="flex w-max min-w-full items-center gap-1 md:w-full md:flex-col md:items-stretch md:gap-4">
@@ -232,7 +232,7 @@ export function AgentAdvancedSettings({
                           aria-selected={selected}
                           onClick={() => request(item.id)}
                           className={cn(
-                            "flex h-8 shrink-0 items-center rounded-md px-2.5 text-left text-caption transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:w-full",
+                            "flex h-8 shrink-0 items-center rounded-md px-2.5 text-start text-caption transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:w-full",
                             selected
                               ? "bg-surface-selected text-surface-selected-foreground hover:bg-surface-selected"
                               : "text-muted-foreground hover:bg-surface-hover hover:text-foreground",

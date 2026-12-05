@@ -150,12 +150,12 @@ export function PropertiesTab() {
       <div className="space-y-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative w-full sm:max-w-sm">
-            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Search className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t(($) => $.properties.search_placeholder)}
-              className="pl-9"
+              className="ps-9"
             />
           </div>
           <div className="flex items-center gap-4">
@@ -365,7 +365,7 @@ function PropertyOptionChips({ property }: { property: IssueProperty }) {
     <Popover>
       <PopoverTrigger
         aria-label={t(($) => $.properties.options_preview, { name: property.name })}
-        className="order-last flex min-w-0 basis-full cursor-pointer items-center gap-1 overflow-hidden rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-ring @3xl/catalog:order-none @3xl/catalog:flex-wrap @3xl/catalog:overflow-visible"
+        className="order-last flex min-w-0 basis-full cursor-pointer items-center gap-1 overflow-hidden rounded-md text-start outline-none focus-visible:ring-2 focus-visible:ring-ring @3xl/catalog:order-none @3xl/catalog:flex-wrap @3xl/catalog:overflow-visible"
       >
         {options.slice(0, WIDE_OPTION_CHIPS).map((option, index) => (
           <OptionChip

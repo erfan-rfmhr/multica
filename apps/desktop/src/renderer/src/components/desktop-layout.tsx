@@ -168,8 +168,8 @@ function MainCanvas({
       data-slot="main-canvas"
       data-mc="page"
       className={cn(
-        "relative mr-2 flex min-h-0 flex-1 flex-row overflow-hidden rounded-page bg-page-canvas shadow-[var(--page-shadow,var(--surface-shadow))] ring-1 ring-page-border",
-        railMounted && !isCompact ? "ml-0" : "ml-2",
+        "relative me-2 flex min-h-0 flex-1 flex-row overflow-hidden rounded-page bg-page-canvas shadow-[var(--page-shadow,var(--surface-shadow))] ring-1 ring-page-border",
+        railMounted && !isCompact ? "ms-0" : "ms-2",
         // In a workspace the bottom bar takes the place of the bottom margin
         // from `md` up.
         railMounted ? "mb-2 md:mb-0" : "mb-2",

@@ -129,6 +129,7 @@ function DateOnlyPickerImpl({
   align = "start",
   defaultOpen = false,
 }: DateOnlyPickerProps) {
+  const locale = useLocale();
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const open = controlledOpen ?? internalOpen;
   const setOpen = controlledOnOpenChange ?? setInternalOpen;
@@ -169,7 +170,7 @@ function DateOnlyPickerImpl({
             onChange(null);
             setOpen(false);
           }}
-          className="flex w-full items-center gap-3 border-b px-3 py-2 text-left text-body transition-colors hover:bg-accent"
+          className="flex w-full items-center gap-3 border-b px-3 py-2 text-start text-body transition-colors hover:bg-accent"
         >
           <span className="flex min-w-0 flex-1 items-center gap-2 text-muted-foreground">
             {emptyLabel}
@@ -177,6 +178,7 @@ function DateOnlyPickerImpl({
           <Check className={`h-3.5 w-3.5 shrink-0 text-muted-foreground ${date ? "invisible" : ""}`} />
         </button>
         <LazyCalendar
+          calendarSystem={locale.startsWith("fa") ? "persian" : "gregory"}
           mode="single"
           selected={date}
           defaultMonth={date}

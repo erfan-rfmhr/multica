@@ -1,3 +1,4 @@
+import { localeDirection } from "@multica/core/i18n";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Inter, Geist_Mono, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
@@ -158,6 +159,7 @@ export default async function RootLayout({
   return (
     <html
       lang={HTML_LANG[locale]}
+      dir={localeDirection(locale)}
       suppressHydrationWarning
       className={cn("antialiased font-sans h-full", inter.variable, geistMono.variable, jetbrainsMono.variable, sourceSerif.variable)}
     >

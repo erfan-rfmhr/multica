@@ -5,6 +5,7 @@ import type { SupportedLocale } from "@multica/core/i18n";
 // key, while the document uses zh-CN for accessibility and CJK fallback.
 export const HTML_LANG: Record<SupportedLocale, string> = {
   en: "en",
+  fa: "fa",
   "zh-Hans": "zh-CN",
   "zh-Hant": "zh-TW",
   ko: "ko-KR",

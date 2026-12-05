@@ -25,6 +25,7 @@ describe("matchLocale", () => {
     expect(matchLocale(["es"])).toBe("es");
     expect(matchLocale(["ru"])).toBe("ru");
     expect(matchLocale(["pt-BR"])).toBe("pt-BR");
+    expect(matchLocale(["fa"])).toBe("fa");
   });
 
   it("collapses region-tagged BCP-47 to the supported base", () => {
@@ -40,6 +41,7 @@ describe("matchLocale", () => {
     expect(matchLocale(["ru-BY"])).toBe("ru");
     expect(matchLocale(["pt"])).toBe("pt-BR");
     expect(matchLocale(["pt-PT"])).toBe("pt-BR");
+    expect(matchLocale(["fa-IR"])).toBe("fa");
   });
 
   it("falls back to DEFAULT_LOCALE when no candidate matches", () => {
@@ -96,5 +98,13 @@ describe("pickLocale", () => {
       getSystemPreferences: () => ["zh-Hans"],
     });
     expect(pickLocale(adapter)).toBe("zh-Hans");
+  });
+});
+
+describe("localeDirection", () => {
+  it("sets Persian right-to-left and English left-to-right", async () => {
+    const { localeDirection } = await import("./types");
+    expect(localeDirection("fa")).toBe("rtl");
+    expect(localeDirection("en")).toBe("ltr");
   });
 });

@@ -53,7 +53,7 @@ export function AgentSetupChecklist({
   return (
     <ol
       aria-label={t(($) => $.empty.setup.label)}
-      className="mt-2 w-full max-w-sm divide-y rounded-lg border bg-card text-left"
+      className="mt-2 w-full max-w-sm divide-y rounded-lg border bg-card text-start"
     >
       {steps.map((step) => (
         <li key={step.id} className="flex min-h-11 items-center gap-2.5 px-3 py-2 text-label">

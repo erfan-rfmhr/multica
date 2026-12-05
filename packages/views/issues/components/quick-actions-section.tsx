@@ -82,7 +82,7 @@ export function QuickActionsSection({ issueId }: { issueId: string }) {
       <IssueSidebarSectionHeader title={t(($) => $.detail.section_quick_actions)} count={actions.length} countWhenOpen={hiddenCount > 0} open={open} onOpenChange={setOpen} />
       <IssueSidebarCollapsible open={open}>
         <div className="space-y-0.5 px-2">
-          {isError && <button type="button" className="flex min-h-8 w-full items-center rounded-md px-2 py-1.5 text-left text-caption text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring" onClick={() => void refetch()}>
+          {isError && <button type="button" className="flex min-h-8 w-full items-center rounded-md px-2 py-1.5 text-start text-caption text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring" onClick={() => void refetch()}>
             {t(($) => $.detail.section_load_failed_retry)}
           </button>}
           {visible.map((action) => (
@@ -97,7 +97,7 @@ export function QuickActionsSection({ issueId }: { issueId: string }) {
             <button
               type="button"
               onClick={() => setShowAll(true)}
-              className="flex min-h-8 w-full items-center rounded-md px-2 text-left text-caption text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+              className="flex min-h-8 w-full items-center rounded-md px-2 text-start text-caption text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
             >
               {t(($) => $.detail.quick_actions_more, { count: hiddenCount })}
             </button>
@@ -221,7 +221,7 @@ function QuickActionRow({
         disabled={running}
         onClick={() => void run(action)}
         className={cn(
-          "group flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-caption transition-colors",
+          "group flex w-full items-center gap-2 rounded-md px-2 py-2 text-start text-caption transition-colors",
           "hover:bg-accent/50 disabled:cursor-default disabled:opacity-60",
         )}
       >
@@ -315,7 +315,7 @@ export function QuickActionsMenu({
                   actorType={action.assignee_type === "squad" ? "squad" : "agent"}
                   actorId={action.assignee_id}
                   size="xs"
-                  className="ml-4 shrink-0"
+                  className="ms-4 shrink-0"
                   showStatusDot={action.assignee_type === "agent"}
                 />
               ) : null}

@@ -21,7 +21,8 @@ import { SpacePanelContent } from "./space-panel";
  * opened by the page header's nav trigger.
  */
 export function CompactNavSheet() {
-  const { t } = useT("layout");
+  const { t, i18n } = useT("layout");
+  const direction = i18n.dir();
   const { isCompact, openMobile, setOpenMobile } = useSidebar();
   const { pathname } = useNavigation();
   const shell = useAppShell();
@@ -41,12 +42,13 @@ export function CompactNavSheet() {
   return (
     <Sheet open={openMobile} onOpenChange={setOpenMobile}>
       <SheetContent
-        side="left"
+        side={direction === "rtl" ? "right" : "left"}
+        dir={direction}
         showCloseButton={false}
         data-slot="compact-nav-sheet"
         // Runs to the screen edge like the shell it stands in for, insetting
         // its content instead of stopping at the safe area as sheets do.
-        className="flex-row gap-0 overflow-hidden bg-app-shell p-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:w-auto data-[side=left]:max-w-[calc(100vw-3rem)]"
+        className="flex-row gap-0 overflow-hidden bg-app-shell p-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] ltr:pl-[env(safe-area-inset-left)] rtl:pr-[env(safe-area-inset-right)] data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=left]:w-auto data-[side=right]:w-auto data-[side=left]:max-w-[calc(100vw-3rem)] data-[side=right]:max-w-[calc(100vw-3rem)]"
       >
         <SheetHeader className="sr-only">
           <SheetTitle>{t(($) => $.rail.label)}</SheetTitle>
@@ -54,7 +56,7 @@ export function CompactNavSheet() {
         </SheetHeader>
         <AppRail />
         {hasPanel && (
-          <div className="my-2 mr-2 flex w-[260px] min-w-0 flex-col overflow-hidden rounded-xl bg-page-canvas shadow-[var(--surface-shadow)] ring-1 ring-surface-border">
+          <div className="my-2 me-2 flex w-[260px] min-w-0 flex-col overflow-hidden rounded-xl bg-page-canvas shadow-[var(--surface-shadow)] ring-1 ring-surface-border">
             <PanelScrollFadeContext.Provider value={!coarsePointer}>
               <SpacePanelContent space={shell?.space ?? null} />
             </PanelScrollFadeContext.Provider>

@@ -821,7 +821,7 @@ describe("TabBar locale", () => {
       pinned: "Issues (fixada)",
     },
   } as const satisfies Record<
-    Exclude<SupportedLocale, "en">,
+    Exclude<SupportedLocale, "en" | "fa">,
     {
       pin: string;
       unpin: string;

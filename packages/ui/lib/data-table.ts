@@ -57,8 +57,8 @@ export function getCellStyle<TData>(
   return {
     width,
     position: "sticky",
-    left: isPinned === "left" ? `${column.getStart("left")}px` : undefined,
-    right: isPinned === "right" ? `${column.getAfter("right")}px` : undefined,
+    insetInlineStart: isPinned === "left" ? `${column.getStart("left")}px` : undefined,
+    insetInlineEnd: isPinned === "right" ? `${column.getAfter("right")}px` : undefined,
     zIndex: 1,
   };
 }

@@ -57,6 +57,7 @@ export function PanelResizeHandle({
       const handle = e.currentTarget;
       const pointerId = e.pointerId;
       const startX = e.clientX;
+      const direction = getComputedStyle(panel).direction === "rtl" ? -1 : 1;
       const startWidth = clamp(panel.getBoundingClientRect().width);
       let latestWidth = startWidth;
       document.documentElement.setAttribute("data-sidebar-resizing", "true");
@@ -74,7 +75,7 @@ export function PanelResizeHandle({
       };
       const onMove = (event: PointerEvent) => {
         if (event.pointerId !== pointerId) return;
-        const delta = event.clientX - startX;
+        const delta = (event.clientX - startX) * direction;
         if (!draggedRef.current && Math.abs(delta) < RESIZE_DRAG_THRESHOLD) return;
         draggedRef.current = true;
         const next = clamp(startWidth + delta);

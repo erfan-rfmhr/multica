@@ -169,7 +169,7 @@ export function AgentBatchToolbar({
               )
             }
           >
-            <ArchiveRestore className="mr-1 size-3.5" />
+            <ArchiveRestore className="me-1 size-3.5" />
             {t(($) => $.row_actions.restore)}
           </Button>
         )}
@@ -192,7 +192,7 @@ export function AgentBatchToolbar({
             disabled={!allManageable || busy}
             onClick={() => setConfirmArchive(true)}
           >
-            <Archive className="mr-1 size-3.5" />
+            <Archive className="me-1 size-3.5" />
             {t(($) => $.row_actions.archive)}
           </Button>
         )}
@@ -238,7 +238,7 @@ export function AgentBatchToolbar({
               }}
             >
               {busy ? (
-                <Loader2 className="mr-1 size-3.5 animate-spin" />
+                <Loader2 className="me-1 size-3.5 animate-spin" />
               ) : null}
               {t(($) => $.row_actions.archive_dialog_confirm)}
             </Button>
@@ -303,7 +303,7 @@ export function AgentBatchToolbar({
               }}
             >
               {busy ? (
-                <Loader2 className="mr-1 size-3.5 animate-spin" />
+                <Loader2 className="me-1 size-3.5 animate-spin" />
               ) : null}
               {t(($) => $.row_actions.set_access_dialog_confirm)}
             </Button>

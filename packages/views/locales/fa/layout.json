@@ -1,0 +1,60 @@
+{
+  "nav": {
+    "inbox": "صندوق ورودی",
+    "chat": "گفت‌وگو",
+    "my_issues": "کارهای من",
+    "issues": "کارها",
+    "projects": "پروژه‌ها",
+    "autopilots": "خودکارها",
+    "agents": "عامل‌ها",
+    "squads": "تیم‌ها",
+    "usage": "آمار",
+    "runtimes": "محیط‌های اجرا",
+    "skills": "مهارت‌ها",
+    "apps": "برنامه‌ها",
+    "settings": "تنظیمات",
+    "views": "نماها",
+    "docs": "اسناد"
+  },
+  "rail": {
+    "label": "ناوبری برنامه",
+    "sheet_description": "تغییر نما و فضای کاری.",
+    "work": "کار",
+    "team": "تیم",
+    "chat": "گفت‌وگو",
+    "autopilots": "خودکار",
+    "docs": "اسناد",
+    "switch_workspace": "تغییر فضای کاری",
+    "pin_workspace": "سنجاق کردن فضای کاری",
+    "unpin_workspace": "برداشتن سنجاق فضای کاری",
+    "open_in_new_window": "باز کردن در پنجره جدید",
+    "open_in_new_window_click": "کلیک",
+    "open_in_other_window": "در پنجره دیگری باز است",
+    "in_other_window": "پنجره دیگر",
+    "all_workspaces_open": "همه فضاهای کاری در پنجره‌ای باز هستند",
+    "copy_link": "رونوشت پیوند",
+    "link_copied": "پیوند کپی شد",
+    "workspace_settings": "تنظیمات فضای کاری",
+    "mark_all_read": "علامت‌گذاری همه به‌عنوان خوانده‌شده",
+    "mark_all_read_failed": "علامت‌گذاری موارد ناموفق بود",
+    "reset_order": "بازنشانی ترتیب پیش‌فرض",
+    "copy_workspace_link": "رونوشت پیوند فضای کاری",
+    "workspace_meta_one": "{{slug}} · {{count}} عضو",
+    "workspace_meta_other": "{{slug}} · {{count}} عضو"
+  },
+  "spaces": {
+    "work": "کار",
+    "team": "تیم"
+  },
+  "sidebar": {
+    "unpin_tooltip": "برداشتن سنجاق",
+    "workspaces_label": "فضاهای کاری",
+    "create_workspace": "ایجاد فضای کاری",
+    "pending_invitations_label": "دعوت‌های در انتظار",
+    "log_out": "خروج",
+    "new_issue": "کار جدید",
+    "pinned_label": "سنجاق‌شده",
+    "show_more_pins": "نمایش {{count}} مورد دیگر...",
+    "show_fewer_pins": "نمایش کمتر"
+  }
+}

@@ -705,7 +705,7 @@ export function ThreadMinimap({
         ? previewItem.threadIndex
         : previewIndex;
   const rowClassName =
-    "flex min-w-0 flex-1 items-center gap-3 rounded-md px-3 py-2 text-left text-body text-muted-foreground transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-active:font-medium data-active:text-brand";
+    "flex min-w-0 flex-1 items-center gap-3 rounded-md px-3 py-2 text-start text-body text-muted-foreground transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-active:font-medium data-active:text-brand";
 
   return (
     // Positioning shim; only the nav and the card take pointer events so the
@@ -834,11 +834,11 @@ export function ThreadMinimap({
                   // tying them to the thread row above.
                   <li
                     key={item.id}
-                    className="relative ml-3 before:absolute before:inset-y-0 before:left-0 before:w-px before:bg-surface-border"
+                    className="relative ms-3 before:absolute before:inset-y-0 before:start-0 before:w-px before:bg-surface-border"
                   >
                     <button
                       {...rowProps}
-                      className="flex w-full items-center gap-2 rounded-md py-1 pl-3 pr-3 text-left text-label text-muted-foreground transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-active:font-medium data-active:text-brand"
+                      className="flex w-full items-center gap-2 rounded-md py-1 px-3 text-start text-label text-muted-foreground transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-active:font-medium data-active:text-brand"
                     >
                       <span className="inline-flex shrink-0" aria-hidden="true">
                         {avatarFor(item.entry, "xs")}

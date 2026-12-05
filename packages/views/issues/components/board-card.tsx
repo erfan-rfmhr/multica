@@ -213,7 +213,7 @@ export const BoardCardContent = memo(function BoardCardContent({
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 min-w-0">
           {priorityIconNode}
-          <p className="text-caption text-muted-foreground truncate">{issue.identifier}</p>
+          <p dir="ltr" className="text-caption text-muted-foreground truncate">{issue.identifier}</p>
           <IssueBlockedMarker issue={issue} />
             <IssueDuplicateOfMarker issue={issue} insideLink />
         </div>
@@ -221,7 +221,7 @@ export const BoardCardContent = memo(function BoardCardContent({
       </div>
 
       {/* Row 2: Title */}
-      <p className="mt-1 text-body font-medium leading-snug cjk:leading-normal line-clamp-2">
+      <p dir="auto" className="mt-1 text-body font-medium leading-snug cjk:leading-normal line-clamp-2">
         {issue.title}
       </p>
 
@@ -229,7 +229,7 @@ export const BoardCardContent = memo(function BoardCardContent({
         const preview = descriptionPreview(issue.description!);
         if (!preview) return null;
         return (
-          <p className="mt-1 text-caption text-muted-foreground line-clamp-1">
+          <p dir="auto" className="mt-1 text-caption text-muted-foreground line-clamp-1">
             {preview}
           </p>
         );

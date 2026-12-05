@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DayButton } from "react-day-picker";
 import { Calendar } from "./calendar";
+import { DirectionProvider } from "./direction-provider";
 
 afterEach(cleanup);
 
@@ -12,6 +13,40 @@ function dayButton(container: HTMLElement, date: Date) {
 }
 
 describe("Calendar keyboard focus", () => {
+  it("shows and selects Persian calendar days as the same underlying dates", () => {
+    const selected = new Date(2026, 2, 21);
+    const onSelect = vi.fn();
+    const { container } = render(
+      <DirectionProvider direction="rtl">
+        <Calendar calendarSystem="persian" mode="single" required selected={selected} defaultMonth={selected} onSelect={onSelect} />
+      </DirectionProvider>,
+    );
+    const day = container.querySelector<HTMLButtonElement>(
+      `button[data-day="${selected.toLocaleDateString("fa-IR")}"]`,
+    );
+    expect(day).not.toBeNull();
+    expect(container.textContent).toContain("فروردین");
+    fireEvent.click(day!);
+    expect(onSelect.mock.calls[0]?.[0]).toEqual(selected);
+  });
+
+  it.each([
+    ["ArrowLeft", new Date(2026, 10, 6)],
+    ["ArrowRight", new Date(2026, 10, 4)],
+  ])("moves focus visually with %s in RTL", async (key, target) => {
+    const selected = new Date(2026, 10, 5);
+    const { container } = render(
+      <DirectionProvider direction="rtl">
+        <Calendar mode="single" selected={selected} defaultMonth={selected} />
+      </DirectionProvider>,
+    );
+    expect(container.querySelector('[data-slot="calendar"]')).toHaveAttribute("dir", "rtl");
+    const initial = dayButton(container, selected);
+    act(() => initial.focus());
+    fireEvent.keyDown(initial, { key });
+    await waitFor(() => expect(dayButton(container, target)).toHaveFocus());
+  });
+
   it.each([
     ["ArrowRight", new Date(2026, 10, 5), new Date(2026, 10, 6)],
     ["ArrowLeft", new Date(2026, 10, 5), new Date(2026, 10, 4)],

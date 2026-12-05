@@ -1,5 +1,7 @@
 "use client";
 
+import { useDirection } from "@multica/ui/components/ui/direction-provider";
+
 import { useMemo, useState, useCallback, useRef, useEffect } from "react";
 import { useRegisterCommandBarContext } from "../../search/register-context";
 import { useDefaultLayout, usePanelRef } from "react-resizable-panels";
@@ -174,7 +176,7 @@ export function ProjectDetailSkeleton({
         <div
           data-testid="project-detail-skeleton-sidebar"
           className={cn(
-            "hidden shrink-0 overflow-hidden border-l p-4 [scrollbar-gutter:stable] md:block",
+            "hidden shrink-0 overflow-hidden border-s p-4 [scrollbar-gutter:stable] md:block",
             restoredSidebarPercent === undefined
               ? "w-80"
               : "min-w-[260px] max-w-[420px]",
@@ -190,7 +192,7 @@ export function ProjectDetailSkeleton({
               <div className="mb-2 flex items-center px-2 py-1">
                 <Skeleton className="h-3.5 w-20" />
               </div>
-              <div className="space-y-0.5 pl-2">
+              <div className="space-y-0.5 ps-2">
                 {Array.from({ length: PROJECT_SIDEBAR_PROPERTY_ROWS }, (_, i) => (
                   <div key={i} className="flex min-h-8 items-center gap-2">
                     <Skeleton className="h-3 w-16 shrink-0" />
@@ -203,7 +205,7 @@ export function ProjectDetailSkeleton({
               <div className="mb-2 flex items-center px-2 py-1">
                 <Skeleton className="h-3.5 w-16" />
               </div>
-              <div className="space-y-2 pl-2">
+              <div className="space-y-2 ps-2">
                 <Skeleton className="h-6 w-28" />
                 <Skeleton className="h-2 w-full rounded-full" />
               </div>
@@ -212,7 +214,7 @@ export function ProjectDetailSkeleton({
               <div className="mb-2 flex items-center px-2 py-1">
                 <Skeleton className="h-3.5 w-16" />
               </div>
-              <div className="space-y-2.5 pl-2">
+              <div className="space-y-2.5 ps-2">
                 {Array.from({ length: PROJECT_SIDEBAR_ACTIVITY_ROWS }, (_, i) => (
                   <Skeleton key={i} className="h-8 w-full" />
                 ))}
@@ -228,6 +230,7 @@ export function ProjectDetailSkeleton({
 // ProjectDetail
 
 export function ProjectDetail({ projectId }: { projectId: string }) {
+  const direction = useDirection();
   const { t } = useT("projects");
   const wsId = useWorkspaceId();
   const wsPaths = useWorkspacePaths();
@@ -671,7 +674,7 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
         )}
         {isMobile && (
           <Sheet open={mobileSidebarOpen} onOpenChange={setMobileSidebarOpen}>
-            <SheetContent side="right" showCloseButton={false} className="w-[320px] overflow-y-auto p-4">
+            <SheetContent side={direction === "rtl" ? "left" : "right"} showCloseButton={false} className="w-[320px] overflow-y-auto p-4">
               {sidebarContent}
             </SheetContent>
           </Sheet>

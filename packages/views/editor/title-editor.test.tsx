@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render } from "@testing-library/react";
 
+const mockEditorOptions = vi.hoisted(() => vi.fn());
 const mockFocus = vi.hoisted(() => vi.fn());
 const mockSetContent = vi.hoisted(() => vi.fn());
 const mockBlur = vi.hoisted(() => vi.fn());
@@ -17,7 +18,8 @@ vi.mock("../i18n", () => ({
 const editorRef = vi.hoisted<{ current: unknown }>(() => ({ current: null }));
 
 vi.mock("@tiptap/react", () => ({
-  useEditor: () => {
+  useEditor: (options: unknown) => {
+    mockEditorOptions(options);
     if (!editorRef.current) {
       editorRef.current = {
         get isFocused() {
@@ -49,6 +51,13 @@ describe("TitleEditor", () => {
     editorState.isDestroyed = false;
     editorState.text = "";
     editorRef.current = null;
+  });
+
+  it("chooses the title direction from its text", () => {
+    render(<TitleEditor defaultValue="گفت‌وگو درباره MULT-123" />);
+    expect(mockEditorOptions).toHaveBeenCalledWith(expect.objectContaining({
+      editorProps: expect.objectContaining({ attributes: expect.objectContaining({ dir: "auto" }) }),
+    }));
   });
 
   it("syncs editor content when defaultValue changes externally and editor is unfocused", () => {

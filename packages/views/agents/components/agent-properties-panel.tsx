@@ -229,7 +229,7 @@ export function AgentPropertiesPanel({
         >
           <Settings2 className="text-muted-foreground" />
           {t(($) => $.panel.all_settings)}
-          <ChevronRight className="ml-auto text-faint-foreground" />
+          <ChevronRight className="ms-auto text-faint-foreground rtl:rotate-180" />
         </Button>
       </div>
 

@@ -45,7 +45,7 @@ export function PanelHeader({
   // action (`PanelBody px-2` + `PanelSection pr-1`), so the trailing column
   // does not step between the header and the sections under it.
   return (
-    <div className="flex h-12 shrink-0 items-center gap-1 pl-5 pr-2.5">
+    <div className="flex h-12 shrink-0 items-center gap-1 ps-5 pe-2.5">
       {leading}
       <div className="flex min-w-0 flex-1 items-center gap-2">
         {/* A control passed as the title truncates its own label; clipping
@@ -236,7 +236,7 @@ export function PanelSection({
   );
   return (
     <section {...props} data-mc="panel-section" aria-labelledby={id} className="mt-5">
-      <div className="group/section flex h-7 items-center gap-1 pl-3 pr-1">
+      <div className="group/section flex h-7 items-center gap-1 ps-3 pe-1">
         {heading ? (
           <>
             <h3 id={id} className="sr-only">
@@ -303,7 +303,7 @@ export function PanelList({
 }
 
 export const PANEL_ROW_CLASS =
-  "flex min-h-[var(--nav-item-height,2rem)] w-full items-center gap-2.5 rounded-nav-item px-3 py-[var(--nav-item-padding-y,0.375rem)] text-left text-body transition-colors outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring";
+  "flex min-h-[var(--nav-item-height,2rem)] w-full items-center gap-2.5 rounded-nav-item px-3 py-[var(--nav-item-padding-y,0.375rem)] text-start text-body transition-colors outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring";
 
 /** The `nav-item` theme anchor; every row with an active state carries it. */
 export function panelRowAnchor(active: boolean) {

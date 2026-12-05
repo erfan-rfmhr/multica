@@ -209,6 +209,24 @@ describe("ChatThreadList no_response preview (MUL-4351)", () => {
   });
 });
 
+describe("ChatThreadList mixed-direction text", () => {
+  it("isolates the message preview from the localized sender prefix", () => {
+    const session = makeSession({
+      id: "mixed",
+      title: "گفت‌وگو درباره MULT-123",
+      last_message: {
+        content: "Please review MULT-123.",
+        role: "user",
+        created_at: "2026-07-08T03:00:00Z",
+      },
+    });
+    renderList(null, { renderedSessions: [session] });
+    expect(screen.getByText(session.title!)).toHaveAttribute("dir", "auto");
+    expect(screen.getByText("Please review MULT-123.").tagName).toBe("BDI");
+    expect(screen.getByText("Please review MULT-123.")).toHaveAttribute("dir", "auto");
+  });
+});
+
 describe("ChatThreadList agent identity", () => {
   it("shows and bounds the resolved agent name without replacing the preview", () => {
     const longName = "A very long agent name that must not take over the conversation row";

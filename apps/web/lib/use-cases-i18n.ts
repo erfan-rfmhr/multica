@@ -13,7 +13,7 @@ type UseCaseText = {
   tableOfContents: string;
 };
 
-export const useCaseText: Record<SupportedLocale, UseCaseText> = {
+const translatedUseCaseText: Record<Exclude<SupportedLocale, "fa">, UseCaseText> = {
   en: {
     indexTitle: "Use cases",
     indexSubtitle:
@@ -102,4 +102,9 @@ export const useCaseText: Record<SupportedLocale, UseCaseText> = {
     cardReadMore: "Ler →",
     tableOfContents: "Nesta página",
   },
+};
+
+export const useCaseText: Record<SupportedLocale, UseCaseText> = {
+  ...translatedUseCaseText,
+  fa: translatedUseCaseText.en,
 };

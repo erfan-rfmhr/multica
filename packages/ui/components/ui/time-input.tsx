@@ -12,6 +12,13 @@ function pad2(n: number): string {
   return n.toString().padStart(2, "0");
 }
 
+function digitKey(key: string): string | null {
+  if (/^[0-9]$/.test(key)) return key;
+  if (/^[۰-۹]$/.test(key)) return String(key.charCodeAt(0) - "۰".charCodeAt(0));
+  if (/^[٠-٩]$/.test(key)) return String(key.charCodeAt(0) - "٠".charCodeAt(0));
+  return null;
+}
+
 function getValidNumber(
   raw: string,
   { max, min = 0, loop = false }: { max: number; min?: number; loop?: boolean },
@@ -75,6 +82,17 @@ const SegmentInput = React.forwardRef<HTMLInputElement, SegmentInputProps>(funct
   // rather than read back from `value`, so an owner that clamps the value
   // between the two keystrokes cannot corrupt the number being typed.
   const [pendingFirst, setPendingFirst] = React.useState<string | null>(null);
+  const inputRef = React.useRef<HTMLInputElement>(null);
+  React.useImperativeHandle(ref, () => inputRef.current!, []);
+
+  // Some mobile keyboards report a text change without a digit keydown.
+  // Select the padded first digit after React paints it, so the next native
+  // insertion replaces the segment instead of being blocked by maxLength.
+  React.useLayoutEffect(() => {
+    if (pendingFirst !== null && document.activeElement === inputRef.current) {
+      inputRef.current?.select();
+    }
+  }, [pendingFirst, value]);
 
   React.useEffect(() => {
     if (pendingFirst === null) return;
@@ -102,18 +120,19 @@ const SegmentInput = React.forwardRef<HTMLInputElement, SegmentInputProps>(funct
       setPendingFirst(null);
       return;
     }
-    if (e.key >= "0" && e.key <= "9") {
+    const digit = digitKey(e.key);
+    if (digit !== null) {
       e.preventDefault();
       if (pendingFirst !== null) {
-        onValueChange(getValidNumber(pendingFirst + e.key, { max, min }));
+        onValueChange(getValidNumber(pendingFirst + digit, { max, min }));
         setPendingFirst(null);
         onRightFocus?.();
       } else {
         // The first digit is clamped for display but remembered raw: in a
         // segment starting at 09, a typed "1" must still show something legal
         // while staying the tens digit of the 15 the user is halfway through.
-        onValueChange(getValidNumber("0" + e.key, { max, min }));
-        setPendingFirst(e.key);
+        onValueChange(getValidNumber("0" + digit, { max, min }));
+        setPendingFirst(digit);
       }
       return;
     }
@@ -126,7 +145,7 @@ const SegmentInput = React.forwardRef<HTMLInputElement, SegmentInputProps>(funct
 
   return (
     <input
-      ref={ref}
+      ref={inputRef}
       data-slot={slot}
       // Caller-gated: only set when the user just switched into this control,
       // never on first mount (see TimeInput's autoFocus doc).
@@ -137,8 +156,22 @@ const SegmentInput = React.forwardRef<HTMLInputElement, SegmentInputProps>(funct
       value={value}
       disabled={disabled}
       aria-label={ariaLabel}
-      onChange={() => {
-        // Fully controlled by keydown; ignore native onChange.
+      onChange={(event) => {
+        const digits = Array.from(event.currentTarget.value, digitKey).filter(
+          (digit): digit is string => digit !== null,
+        ).join("");
+        if (!digits) {
+          onValueChange(pad2(clearTo ?? min));
+          setPendingFirst(null);
+        } else if (digits.length >= 2 || pendingFirst !== null) {
+          const next = digits.length >= 2 ? digits : pendingFirst + digits;
+          onValueChange(getValidNumber(next, { max, min }));
+          setPendingFirst(null);
+          onRightFocus?.();
+        } else {
+          onValueChange(getValidNumber(digits, { max, min }));
+          setPendingFirst(digits);
+        }
       }}
       onKeyDown={handleKeyDown}
       onFocus={(e) => e.currentTarget.select()}
@@ -204,6 +237,7 @@ export function TimeInput({
   return (
     <div
       data-slot="time-input"
+      dir="ltr"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           hourRef.current?.focus();

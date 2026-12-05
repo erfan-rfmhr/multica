@@ -8,6 +8,7 @@ export const locales: Locale[] = ["en", "zh-Hans", "ko", "ja"];
 
 export const localeLabels: Record<Locale, string> = {
   en: "English",
+  fa: "فارسی",
   "zh-Hans": "\u4e2d\u6587",
   // The landing dictionary has no Traditional Chinese variant yet, so
   // `locales` above does not offer it and it reads the Simplified copy.

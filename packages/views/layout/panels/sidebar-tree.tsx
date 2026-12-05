@@ -135,7 +135,7 @@ export const TreeToggleRow = forwardRef<HTMLButtonElement, TreeToggleRowProps>(f
           onClick={() => onExpandedChange(!expanded)}
           onKeyDown={onKeyDown}
           onPointerEnter={onPrefetch}
-          className="min-w-0 flex-1 truncate text-left outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:outline-2 focus-visible:after:outline-ring"
+          className="min-w-0 flex-1 truncate text-start outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:outline-2 focus-visible:after:outline-ring"
         >
           {label}
         </button>
@@ -264,7 +264,7 @@ export function PrivateProjectLock() {
 /** Issues under an expanded row sit flush and a step smaller than the rows
  *  around them, so a group reads as one block. */
 const TREE_CHILD_ROW_CLASS =
-  "flex min-h-[26px] w-full items-center gap-2 rounded-lg px-2 py-[3px] text-left text-label transition-colors outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring";
+  "flex min-h-[26px] w-full items-center gap-2 rounded-lg px-2 py-[3px] text-start text-label transition-colors outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring";
 
 /** An issue row whose context menu is open stays lit as if hovered. The
  *  selected row keeps its own fill. */

@@ -36,11 +36,13 @@ const AGENT_RESOURCES = {
   es: esAgents,
   ru: ruAgents,
   "pt-BR": ptBRAgents,
+  // Persian does not yet have an agents bundle; production falls back to English.
+  fa: enAgents,
 } as const;
 
 function fixedT(locale: SupportedLocale): TFunction<"agents"> {
   const resources =
-    locale === "en"
+    locale === "en" || locale === "fa"
       ? { en: { agents: enAgents } }
       : {
           en: { agents: enAgents },
@@ -144,6 +146,7 @@ describe("cancelReasonLabel", () => {
   it("localizes a generic system cancellation in every supported locale", () => {
     const expected: Record<SupportedLocale, string> = {
       en: "Cancelled by the system",
+      fa: "Cancelled by the system",
       "zh-Hans": "已由系统取消",
       "zh-Hant": "已由系統取消",
       ja: "システムによってキャンセルされました",

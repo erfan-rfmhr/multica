@@ -8,6 +8,7 @@ import { projectKeys } from "@multica/core/projects/queries";
 import { useModalStore } from "@multica/core/modals";
 import userEvent from "@testing-library/user-event";
 import type { Project } from "@multica/core/types";
+import { DirectionProvider } from "@multica/ui/components/ui/direction-provider";
 import { renderWithI18n } from "../../test/i18n";
 import { NavigationProvider, type NavigationAdapter } from "../../navigation";
 import { useProjectTabStore } from "@multica/core/projects/tab-store";
@@ -151,8 +152,8 @@ vi.mock("@multica/ui/components/ui/tooltip", () => ({
 
 vi.mock("@multica/ui/components/ui/sheet", () => ({
   Sheet: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-  SheetContent: ({ children }: { children: React.ReactNode }) => (
-    <div>{children}</div>
+  SheetContent: ({ children, side }: { children: React.ReactNode; side: string }) => (
+    <div data-testid="project-mobile-sheet" data-side={side}>{children}</div>
   ),
 }));
 
@@ -282,7 +283,7 @@ function deferred() {
   return { promise, resolve, reject };
 }
 
-function renderProjectDetail(search = "") {
+function renderProjectDetail(search = "", direction: "ltr" | "rtl" = "ltr") {
   qc.setQueryData(["members"], [{ user_id: "user-1", name: "User One", role: mocks.role }]);
   const adapter: NavigationAdapter = {
     push: mocks.push,
@@ -295,11 +296,13 @@ function renderProjectDetail(search = "") {
   };
 
   return renderWithI18n(
-    <QueryClientProvider client={qc}>
-      <NavigationProvider value={adapter}>
-        <ProjectDetail projectId={PROJECT.id} />
-      </NavigationProvider>
-    </QueryClientProvider>,
+    <DirectionProvider direction={direction}>
+      <QueryClientProvider client={qc}>
+        <NavigationProvider value={adapter}>
+          <ProjectDetail projectId={PROJECT.id} />
+        </NavigationProvider>
+      </QueryClientProvider>
+    </DirectionProvider>,
   );
 }
 
@@ -342,6 +345,15 @@ afterEach(() => {
 });
 
 describe("ProjectDetail tabs", () => {
+  it("opens the mobile properties sheet from the trailing edge", () => {
+    mocks.isMobile = true;
+    const { unmount } = renderProjectDetail("", "rtl");
+    expect(screen.getByTestId("project-mobile-sheet")).toHaveAttribute("data-side", "left");
+    unmount();
+    renderProjectDetail("", "ltr");
+    expect(screen.getByTestId("project-mobile-sheet")).toHaveAttribute("data-side", "right");
+  });
+
   it("opens on Overview, with the title and description in the page and not the sidebar", () => {
     renderProjectDetail();
     expect(screen.getByRole("tab", { name: "Overview" })).toHaveAttribute("aria-selected", "true");
@@ -710,7 +722,7 @@ describe("ProjectDetail loading skeleton", () => {
 
     const sidebar = screen.getByTestId("project-detail-skeleton-sidebar");
     expect(sidebar.className).toContain("w-80");
-    expect(sidebar.className).toContain("border-l");
+    expect(sidebar.className).toContain("border-s");
   });
 
   it("omits the desktop sidebar placeholder when the saved layout collapsed it", () => {

@@ -612,7 +612,7 @@ function MentionRow({
       <button
         type="button"
         ref={buttonRef}
-        className={`flex w-full items-center gap-2.5 px-3 py-2 text-left text-caption transition-colors ${
+        className={`flex w-full items-center gap-2.5 px-3 py-2 text-start text-caption transition-colors ${
           selected ? "bg-accent" : "hover:bg-accent/50"
         } ${isClosed ? "opacity-60" : ""}`}
         onClick={onSelect}
@@ -652,7 +652,7 @@ function MentionRow({
       <button
         type="button"
         ref={buttonRef}
-        className={`flex w-full items-center gap-2.5 px-3 py-2 text-left text-caption transition-colors ${
+        className={`flex w-full items-center gap-2.5 px-3 py-2 text-start text-caption transition-colors ${
           selected ? "bg-accent" : "hover:bg-accent/50"
         }`}
         onClick={onSelect}
@@ -681,7 +681,7 @@ function MentionRow({
       <button
         type="button"
         ref={buttonRef}
-        className={`flex w-full items-center gap-2.5 px-3 py-2 text-left text-caption transition-colors ${
+        className={`flex w-full items-center gap-2.5 px-3 py-2 text-start text-caption transition-colors ${
           selected ? "bg-accent" : "hover:bg-accent/50"
         }`}
         onClick={onSelect}
@@ -707,7 +707,7 @@ function MentionRow({
       aria-label={
         disabledMessage ? `${item.label}: ${disabledMessage}` : undefined
       }
-      className={`flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-caption transition-colors ${
+      className={`flex w-full items-center gap-2.5 px-3 py-1.5 text-start text-caption transition-colors ${
         selected ? "bg-accent" : disabledMessage ? "" : "hover:bg-accent/50"
       } ${disabledMessage ? "cursor-not-allowed opacity-50" : ""}`}
       onClick={onSelect}

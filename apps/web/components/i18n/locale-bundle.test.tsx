@@ -27,7 +27,7 @@ describe("locale bundle selection", () => {
   for (const locale of SUPPORTED_LOCALES) {
     it(`loads only the shared ${locale} resources`, async () => {
       const children = vi.fn<LocaleBundleProps["children"]>((resources) => {
-        expect(Object.keys(resources)).toEqual([locale]);
+        expect(Object.keys(resources)).toEqual(locale === "fa" ? ["en", "fa"] : [locale]);
         // Shared entry identity ensures web and the aggregate parity tests
         // cover the same namespace registration, including future additions.
         expect(resources[locale]).toBe(RESOURCES[locale]);

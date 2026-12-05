@@ -1,5 +1,6 @@
 import type { LocaleResources, SupportedLocale } from "@multica/core/i18n";
 import en from "./en";
+import fa from "./fa";
 import zhHans from "./zh-Hans";
 import zhHant from "./zh-Hant";
 import ko from "./ko";
@@ -15,6 +16,7 @@ import ptBR from "./pt-BR";
 // BUNDLES registration.
 export const RESOURCES: Record<SupportedLocale, LocaleResources> = {
   en,
+  fa,
   "zh-Hans": zhHans,
   "zh-Hant": zhHant,
   ko,

@@ -153,13 +153,13 @@ function ListRowContent({
           className={`flex flex-1 items-center gap-2 min-w-0 ${isDragging ? "pointer-events-none" : ""}`}
           {...peekLinkProps}
         >
-          <span className="min-w-16 shrink-0 text-caption text-issue-row-identifier">
+          <bdi dir="ltr" className="min-w-16 shrink-0 text-caption text-issue-row-identifier">
             {issue.identifier}
-          </span>
+          </bdi>
           <IssueAgentActivityIndicator issueId={issue.id} />
 
           <span className="flex min-w-0 flex-1 items-center gap-1.5">
-            <span className="truncate">{issue.title}</span>
+            <bdi dir="auto" className="truncate">{issue.title}</bdi>
             {/* Keep custom names visible when this row appears outside a status section. */}
             <CustomStatusChip status={issue.status} className="shrink-0" />
             <IssueBlockedMarker issue={issue} />
@@ -182,7 +182,7 @@ function ListRowContent({
               />
             )}
             {showLabels && (
-              <span className="ml-1.5 hidden md:inline-flex shrink-0 items-center gap-1 max-w-[260px] overflow-hidden">
+              <span className="ms-1.5 hidden md:inline-flex shrink-0 items-center gap-1 max-w-[260px] overflow-hidden">
                 {labels.slice(0, 3).map((label) => (
                   <LabelChip key={label.id} label={label} />
                 ))}
@@ -194,7 +194,7 @@ function ListRowContent({
               </span>
             )}
             {cardCustomProperties.length > 0 && (
-              <span className="ml-1.5 hidden md:inline-flex shrink-0 items-center gap-1 max-w-[260px] overflow-hidden">
+              <span className="ms-1.5 hidden md:inline-flex shrink-0 items-center gap-1 max-w-[260px] overflow-hidden">
                 {cardCustomProperties.slice(0, 3).map((property) => (
                   <span
                     key={property.id}

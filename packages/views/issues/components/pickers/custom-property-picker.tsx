@@ -157,6 +157,7 @@ export function CustomPropertyValueInput({
   triggerRender?: React.ReactElement<Record<string, unknown>>;
 }) {
   const { t } = useT("issues");
+  const locale = useLocale();
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const [optionSearch, setOptionSearch] = useState("");
   const open = controlledOpen ?? internalOpen;
@@ -337,6 +338,7 @@ export function CustomPropertyValueInput({
               <Check className={`h-3.5 w-3.5 shrink-0 text-muted-foreground ${date ? "invisible" : ""}`} />
             </button>
             <LazyCalendar
+              calendarSystem={locale.startsWith("fa") ? "persian" : "gregory"}
               mode="single"
               selected={date}
               onSelect={(d: Date | undefined) => {

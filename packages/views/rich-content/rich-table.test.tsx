@@ -315,6 +315,23 @@ describe("RichTable", () => {
     expect(window.localStorage.getItem("multica:rich-table-widths")).toBe("{}");
   });
 
+  it.each([["ltr", "ArrowRight"], ["rtl", "ArrowLeft"]])(
+    "grows the column toward its trailing edge in %s",
+    (direction, key) => {
+      const rect = vi.spyOn(HTMLTableCellElement.prototype, "getBoundingClientRect")
+        .mockReturnValue({ width: 100 } as DOMRect);
+      try {
+        const { table } = renderTable();
+        const handle = screen.getByRole("separator", { name: "Resize Relation column" });
+        handle.style.direction = direction;
+        fireEvent.keyDown(handle, { key, shiftKey: true });
+        expect(table.querySelectorAll("colgroup col")[1]).toHaveStyle({ width: "132px" });
+      } finally {
+        rect.mockRestore();
+      }
+    },
+  );
+
   it("keeps a handle's height after a click, so a double-click lands", () => {
     renderTable();
     const handle = screen.getByRole("separator", { name: "Resize Relation column" });

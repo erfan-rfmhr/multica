@@ -1,5 +1,7 @@
 "use client";
 
+import { useDirection } from "@multica/ui/components/ui/direction-provider";
+
 import { subIssueCreateDefaults } from "@multica/core/issues";
 import {
   issueBehavesAs,
@@ -1407,7 +1409,7 @@ export function IssueDetailSkeleton({
           </div>
         </div>
         {sidebarOpen && (
-          <div className="hidden md:block w-80 border-l p-4">
+          <div className="hidden md:block w-80 border-s p-4">
             <IssueSidebarSkeletonRows />
           </div>
         )}
@@ -1419,6 +1421,7 @@ export function IssueDetailSkeleton({
 // IssueDetail
 
 export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = true, layoutId = ISSUE_DETAIL_LAYOUT_ID, highlightCommentId: linkedCommentId, highlightRequestToken: linkedRequestToken, highlightRequestPending = false, onHighlightLanded, highlightAppRequestId, leadingAction, variant = "page", trailingActions, readsInbox = true, skipInitialRefetch = false, openDeliverable, onDeliverableLinkDone }: IssueDetailProps) {
+  const direction = useDirection();
   const isPeek = variant === "peek";
   const { t } = useT("issues");
   const { t: tCommon } = useT("common");
@@ -3625,7 +3628,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
                   category={issueStatusCategory(parentIssue) ?? undefined}
                   className="h-3.5 w-3.5 shrink-0"
                 />
-                <span className="text-muted-foreground shrink-0">{parentIssue.identifier}</span>
+                <bdi dir="ltr" className="text-muted-foreground shrink-0">{parentIssue.identifier}</bdi>
                 <span className="truncate group-hover:text-foreground">{parentIssue.title}</span>
               </AppLink>
 
@@ -3888,7 +3891,8 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
                 className="flex min-w-0 transition-opacity hover:opacity-80"
               >
                 <span className="truncate font-medium text-foreground">
-                  {headerLeafLabel}
+                  <bdi dir="ltr">{issue.identifier}</bdi>
+                  {!isPeek && <> <bdi dir="auto">{issue.title}</bdi></>}
                 </span>
               </AppLink>
             </TruncatedTooltip>
@@ -4030,7 +4034,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
           />
           <div id={descriptionSectionId}>
           <div data-mc="issue-title">
-          {guest && <div className={cn("w-full leading-snug", titleSizeClass)}>{issue.title}</div>}
+          {guest && <div dir="auto" className={cn("w-full leading-snug", titleSizeClass)}>{issue.title}</div>}
           {!guest && titleLazy.active && (
             <div className={titleLazy.ready ? undefined : "hidden"}>
               <TitleEditor
@@ -4066,6 +4070,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
             <div
               role="button"
               tabIndex={0}
+              dir="auto"
               className={cn("w-full cursor-text leading-snug", titleSizeClass)}
               onClick={(e) => {
                 // A drag-selection (copying the title) must not summon the editor.
@@ -4149,7 +4154,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
                   category={issueStatusCategory(parentIssue) ?? undefined}
                   className="h-3.5 w-3.5 shrink-0"
                 />
-              <span className="tabular-nums shrink-0">{parentIssue.identifier}</span>
+              <bdi dir="ltr" className="tabular-nums shrink-0">{parentIssue.identifier}</bdi>
               <span className="truncate group-hover/parent:text-foreground">
                 {parentIssue.title}
               </span>
@@ -4788,7 +4793,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
         {detailContent}
         <Sheet open={mobileSidebarOpen} onOpenChange={setMobileSidebarOpen}>
           <SheetContent
-            side="right"
+            side={direction === "rtl" ? "left" : "right"}
             showCloseButton={false}
             className="w-[320px] overflow-y-auto [scrollbar-gutter:stable] px-2 py-4"
             onKeyDown={letSidebarSettingsDragKeysThrough}

@@ -127,7 +127,7 @@ function FileRow({
     <div className="group relative flex items-center rounded-md transition-colors hover:bg-accent/50">
       <button
         type="button"
-        className="flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-2 text-left text-caption"
+        className="flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-2 text-start text-caption"
         title={latest.filename}
         aria-label={versionedName(file, t)}
         onClick={onOpen}
@@ -138,8 +138,8 @@ function FileRow({
         <span
           className={
             onCopyLink
-              ? "ml-auto shrink-0 pl-2 text-micro tabular-nums text-muted-foreground group-hover:invisible group-focus-within:invisible"
-              : "ml-auto shrink-0 pl-2 text-micro tabular-nums text-muted-foreground"
+              ? "ms-auto shrink-0 ps-2 text-micro tabular-nums text-muted-foreground group-hover:invisible group-focus-within:invisible"
+              : "ms-auto shrink-0 ps-2 text-micro tabular-nums text-muted-foreground"
           }
         >
           {latest.size_bytes > 0 ? formatBytes(latest.size_bytes) : null}
@@ -149,7 +149,7 @@ function FileRow({
         <IconButton
           size="icon-xs"
           label={t(($) => $.deliverables.copy_link)}
-          className="absolute right-1 opacity-0 focus-visible:opacity-100 group-hover:opacity-100"
+          className="absolute end-1 opacity-0 focus-visible:opacity-100 group-hover:opacity-100"
           onClick={onCopyLink}
         >
           <Link2 />

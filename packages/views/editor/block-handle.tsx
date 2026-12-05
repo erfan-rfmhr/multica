@@ -47,12 +47,12 @@ import { BLOCK_MENU_ITEMS } from "./extensions/block-insert-suggestion";
 const HANDLE_HEIGHT = 24;
 /** Width of "+" and grip together, plus the gap to the block. */
 const HANDLE_OFFSET = 48;
-/** A bullet or number sits left of its list item's box; clear it. */
+/** A bullet or number sits before its list item's box; clear it. */
 const LIST_MARKER_GAP = 20;
 
 interface HandlePosition {
   target: BlockTarget;
-  /** Hover area: from the handle to the block's left edge, the block's full height. */
+  /** Hover area: from the handle to the block's leading edge, the block's full height. */
   top: number;
   left: number;
   width: number;
@@ -110,13 +110,16 @@ export function measureBlockHandle(
   const blockRect = dom.getBoundingClientRect();
   const center = firstLineCenter(view, target) ?? blockRect.top + HANDLE_HEIGHT / 2;
   const markerGap = target.node.type.name === "listItem" ? LIST_MARKER_GAP : 0;
+  const rtl = getComputedStyle(view.dom).direction === "rtl";
   // The area runs right up to the block and down its whole height, so moving
-  // the pointer left from any line of the block lands on the handle instead of
+  // the pointer toward the start of any line lands on the handle instead of
   // crossing empty margin, which would leave the editor and hide it.
   return {
     target,
     top: blockRect.top - containerRect.top,
-    left: blockRect.left - containerRect.left - HANDLE_OFFSET - markerGap,
+    left: rtl
+      ? blockRect.right - containerRect.left + markerGap
+      : blockRect.left - containerRect.left - HANDLE_OFFSET - markerGap,
     width: HANDLE_OFFSET + markerGap,
     height: Math.max(blockRect.height, HANDLE_HEIGHT),
     buttonTop: Math.max(0, center - blockRect.top - HANDLE_HEIGHT / 2),

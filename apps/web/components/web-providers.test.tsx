@@ -1,6 +1,7 @@
 import { renderToString } from "react-dom/server";
 import { render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { useDirection } from "@multica/ui/components/ui/direction-provider";
 import type { LocaleBundleProps } from "./i18n/locale-bundle";
 
 const installUserTimingCap = vi.hoisted(() => vi.fn());
@@ -54,4 +55,15 @@ describe("WebProviders user timing cap", () => {
     renderToString(tree);
     expect(installUserTimingCap).not.toHaveBeenCalled();
   });
+});
+
+
+it("provides Base UI with the selected reading direction", () => {
+  function Direction() {
+    return <span data-testid="direction">{useDirection()}</span>;
+  }
+  const { getByTestId, rerender } = render(<WebProviders locale="fa"><Direction /></WebProviders>);
+  expect(getByTestId("direction")).toHaveTextContent("rtl");
+  rerender(<WebProviders locale="en"><Direction /></WebProviders>);
+  expect(getByTestId("direction")).toHaveTextContent("ltr");
 });

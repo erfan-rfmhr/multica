@@ -28,6 +28,7 @@ export function useLanguageSwitch() {
     { value: "es", label: t(($) => $.preferences.language.spanish) },
     { value: "ru", label: t(($) => $.preferences.language.russian) },
     { value: "pt-BR", label: t(($) => $.preferences.language.portuguese_brazil) },
+    { value: "fa", label: "فارسی" },
   ];
 
   // Persist locally → sync to user.language → reload. Reload (vs in-place

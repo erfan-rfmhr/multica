@@ -157,7 +157,7 @@ export function CollectionScopeItems<T extends string>({
         <DropdownMenuRadioItem key={option.value} value={option.value}>
           <span className="flex-1">{option.label}</span>
           {option.count !== undefined ? (
-            <span className="ml-3 text-caption tabular-nums text-muted-foreground">
+            <span className="ms-3 text-caption tabular-nums text-muted-foreground">
               {option.count}
             </span>
           ) : null}

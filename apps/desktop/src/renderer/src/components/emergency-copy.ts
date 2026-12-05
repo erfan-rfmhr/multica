@@ -16,6 +16,7 @@ function matchSupportedLocale(raw: string): SupportedLocale {
       .some((sub) => sub === "hant" || sub === "tw" || sub === "hk" || sub === "mo");
     return isTraditional ? "zh-Hant" : "zh-Hans";
   }
+  if (lang === "fa") return "fa";
   if (lang === "ja") return "ja";
   if (lang === "ko") return "ko";
   if (lang === "fr") return "fr";
@@ -66,6 +67,15 @@ export const DESKTOP_EMERGENCY_COPY: Record<
     configDescriptionAfter: string;
   }
 > = {
+  fa: {
+    crashTitle: "مشکلی پیش آمد",
+    crashDescription: "Multica با خطایی روبه‌رو شد. صفحه را دوباره بارگذاری کنید؛ کار شما در سرور ذخیره شده است.",
+    crashFallbackError: "خطایی پیش آمد.",
+    reload: "بارگذاری دوباره",
+    configTitle: "خطای تنظیمات برنامه دسکتاپ",
+    configDescriptionBefore: "Multica نتوانست ",
+    configDescriptionAfter: " را بارگذاری کند. فایل را اصلاح یا حذف کنید و برنامه را دوباره اجرا کنید.",
+  },
   en: {
     crashTitle: "Something went wrong",
     crashDescription:

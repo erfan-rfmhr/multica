@@ -35,6 +35,50 @@ function mount(initial = "09:30", props: Partial<TimeInputProps> = {}) {
 }
 
 describe("TimeInput keyboard editing", () => {
+  it("accepts mobile text changes without digit keydown events", () => {
+    const h = mount();
+    act(() => h.hour.focus());
+    fireEvent.change(h.hour, { target: { value: "۱" } });
+    expect(h.value()).toBe("01:30");
+    expect(h.hour).toHaveProperty("selectionStart", 0);
+    expect(h.hour).toHaveProperty("selectionEnd", 2);
+    fireEvent.change(h.hour, { target: { value: "۵" } });
+    expect(h.value()).toBe("15:30");
+    expect(h.minute()).toHaveFocus();
+    fireEvent.change(h.minute(), { target: { value: "۴۵" } });
+    expect(h.value()).toBe("15:45");
+  });
+
+  it.each([
+    ["Persian", "۱", "۵", "۴", "۵"],
+    ["Arabic-Indic", "١", "٥", "٤", "٥"],
+    ["mixed", "۱", "5", "٤", "5"],
+  ])("accepts %s digits for hours and minutes", (_script, h1, h2, m1, m2) => {
+    const h = mount();
+    act(() => h.hour.focus());
+    fireEvent.keyDown(h.hour, { key: h1 });
+    fireEvent.keyDown(h.hour, { key: h2 });
+    expect(h.minute()).toHaveFocus();
+    fireEvent.keyDown(h.minute(), { key: m1 });
+    fireEvent.keyDown(h.minute(), { key: m2 });
+    expect(h.value()).toBe("15:45");
+  });
+
+  it("keeps hours before minutes and arrow navigation consistent in RTL", () => {
+    const { container } = render(
+      <div dir="rtl"><TimeInput value="09:30" onChange={vi.fn()} /></div>,
+    );
+    const control = container.querySelector('[data-slot="time-input"]');
+    expect(control).toHaveAttribute("dir", "ltr");
+    const hour = screen.getByLabelText("Hour");
+    const minute = screen.getByLabelText("Minute");
+    act(() => hour.focus());
+    fireEvent.keyDown(hour, { key: "ArrowRight" });
+    expect(minute).toHaveFocus();
+    fireEvent.keyDown(minute, { key: "ArrowLeft" });
+    expect(hour).toHaveFocus();
+  });
+
   for (const modifier of ["ctrlKey", "metaKey", "altKey"] as const) {
     for (const segment of ["hour", "minute"] as const) {
       it(`leaves ${modifier} shortcuts on the ${segment} to the browser or owner`, () => {

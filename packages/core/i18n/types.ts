@@ -7,7 +7,8 @@ export type SupportedLocale =
   | "fr"
   | "es"
   | "ru"
-  | "pt-BR";
+  | "pt-BR"
+  | "fa";
 
 export const SUPPORTED_LOCALES: SupportedLocale[] = [
   "en",
@@ -19,6 +20,7 @@ export const SUPPORTED_LOCALES: SupportedLocale[] = [
   "es",
   "ru",
   "pt-BR",
+  "fa",
 ];
 export const DEFAULT_LOCALE: SupportedLocale = "en";
 
@@ -28,4 +30,9 @@ export interface LocaleAdapter {
   getUserChoice(): string | null;
   getSystemPreferences(): string[];
   persist(locale: SupportedLocale): void;
+}
+
+/** Text direction for the shared web and desktop interface. */
+export function localeDirection(locale: SupportedLocale): "ltr" | "rtl" {
+  return locale === "fa" ? "rtl" : "ltr";
 }

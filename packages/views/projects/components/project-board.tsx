@@ -215,7 +215,7 @@ function ProjectBoardCard({
         <ProjectBoardCardContent project={project} onUpdate={onUpdate} />
       </AppLink>
       <div
-        className="absolute top-2 right-2"
+        className="absolute top-2 end-2"
         onPointerDown={(event) => event.stopPropagation()}
       >
         <ProjectRowActions project={project} pinned={pinned} canDelete={canDelete} />
@@ -236,7 +236,7 @@ function ProjectBoardCardContent({
 
   return (
     <div className="flex flex-col gap-2 rounded-board-card border-[0.5px] border-board-card-border bg-board-card px-[var(--board-card-padding-x,0.625rem)] py-[var(--board-card-padding-y,var(--space-sm,0.75rem))] shadow-[var(--board-card-shadow,var(--surface-shadow))] transition-colors group-hover/card:border-foreground/15 group-hover/card:bg-board-card-hover">
-      <div className="flex min-w-0 items-center gap-2 pr-6">
+      <div className="flex min-w-0 items-center gap-2 pe-6">
         <ProjectIcon project={project} size="sm" />
         <span className="min-w-0 flex-1 truncate text-body font-medium">{project.title}</span>
       </div>

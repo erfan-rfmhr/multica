@@ -47,7 +47,7 @@ const ACCESS_SCOPES = ALL_ACCESS_SCOPES;
 
 function CountBadge({ value }: { value: number }) {
   return (
-    <span className="ml-auto pl-3 text-caption text-muted-foreground">{value}</span>
+    <span className="ms-auto ps-3 text-caption text-muted-foreground">{value}</span>
   );
 }
 

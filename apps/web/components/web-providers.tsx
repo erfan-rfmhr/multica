@@ -1,12 +1,14 @@
 "use client";
 
+import { DirectionProvider } from "@multica/ui/components/ui/direction-provider";
+
 import { useEffect, useMemo } from "react";
 import dynamic from "next/dynamic";
 import { CoreProvider } from "@multica/core/platform";
 import { installUserTimingCap } from "@multica/core/diagnostics";
 import { registerEE } from "@multica/ee";
 import { createBrowserCookieLocaleAdapter } from "@multica/core/i18n/browser";
-import type { SupportedLocale } from "@multica/core/i18n";
+import { localeDirection, type SupportedLocale } from "@multica/core/i18n";
 import packageJson from "../package.json";
 import { LocaleBundle } from "@/components/i18n/locale-bundle";
 import { WebNavigationProvider } from "@/platform/navigation";
@@ -87,30 +89,32 @@ export function WebProviders({
     if (process.env.NODE_ENV === "development") installUserTimingCap();
   }, []);
   return (
-    <MotionProvider>
-      <LocaleBundle locale={locale}>
-        {(resources) => (
-          <CoreProvider
-            apiBaseUrl={apiBaseUrl}
-            wsUrl={wsUrl || deriveWsUrl()}
-            cookieAuth={cookieAuth}
-            onLogin={setLoggedInCookie}
-            onLogout={clearLoggedInCookie}
-            identity={identity}
-            locale={locale}
-            resources={resources}
-            localeAdapter={localeAdapter}
-            syncUserLocale={syncUserLocale}
-          >
-            <WebNavigationProvider>
-              <WebScrollRestorationProvider>{children}</WebScrollRestorationProvider>
-              {process.env.NODE_ENV === "development" && devToolbarApiUrl && (
-                <WebDevToolbar apiUrl={devToolbarApiUrl} />
-              )}
-            </WebNavigationProvider>
-          </CoreProvider>
-        )}
-      </LocaleBundle>
-    </MotionProvider>
+    <DirectionProvider direction={localeDirection(locale)}>
+      <MotionProvider>
+        <LocaleBundle locale={locale}>
+          {(resources) => (
+            <CoreProvider
+              apiBaseUrl={apiBaseUrl}
+              wsUrl={wsUrl || deriveWsUrl()}
+              cookieAuth={cookieAuth}
+              onLogin={setLoggedInCookie}
+              onLogout={clearLoggedInCookie}
+              identity={identity}
+              locale={locale}
+              resources={resources}
+              localeAdapter={localeAdapter}
+              syncUserLocale={syncUserLocale}
+            >
+              <WebNavigationProvider>
+                <WebScrollRestorationProvider>{children}</WebScrollRestorationProvider>
+                {process.env.NODE_ENV === "development" && devToolbarApiUrl && (
+                  <WebDevToolbar apiUrl={devToolbarApiUrl} />
+                )}
+              </WebNavigationProvider>
+            </CoreProvider>
+          )}
+        </LocaleBundle>
+      </MotionProvider>
+    </DirectionProvider>
   );
 }

@@ -185,7 +185,7 @@ function WakeupRow({
           render={
             <button
               type="button"
-              className="flex w-full min-w-0 flex-col rounded-md py-2 text-left text-label hover:bg-accent/50 focus-visible:outline-2 focus-visible:outline-ring"
+              className="flex w-full min-w-0 flex-col rounded-md py-2 text-start text-label hover:bg-accent/50 focus-visible:outline-2 focus-visible:outline-ring"
             />
           }
         >
@@ -198,7 +198,7 @@ function WakeupRow({
               {text.trigger(wakeup, true)}
             </span>
           </span>
-          <span className="min-w-0 break-words pl-8 pr-2 text-caption">
+          <span className="min-w-0 break-words ps-8 pe-2 text-caption">
             <span className="block text-muted-foreground empty:hidden">
               {text.summary(wakeup, closed, agentAssumed)}
             </span>
@@ -445,7 +445,7 @@ export function WakeupsSection({
           {isError && (
             <button
               type="button"
-              className="flex min-h-8 w-full items-center rounded-md px-2 py-1.5 text-left text-label text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+              className="flex min-h-8 w-full items-center rounded-md px-2 py-1.5 text-start text-label text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
               onClick={() => void refetch()}
             >
               {t(($) => $.wakeups.retry)}

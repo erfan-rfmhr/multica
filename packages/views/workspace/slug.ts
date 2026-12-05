@@ -102,7 +102,7 @@ export function randomCelestialWorkspaceIdentity(
   }
 
   return {
-    name: celestial.names[locale],
+    name: celestial.names[locale] ?? celestial.names.en,
     slug: `${celestial.slugBase}-${suffix}`,
   };
 }
