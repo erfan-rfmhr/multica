@@ -36,11 +36,13 @@ const AGENT_RESOURCES = {
   es: esAgents,
   ru: ruAgents,
   "pt-BR": ptBRAgents,
+  // Persian does not yet have an agents bundle; production falls back to English.
+  fa: enAgents,
 } as const;
 
 function fixedT(locale: SupportedLocale): TFunction<"agents"> {
   const resources =
-    locale === "en"
+    locale === "en" || locale === "fa"
       ? { en: { agents: enAgents } }
       : {
           en: { agents: enAgents },

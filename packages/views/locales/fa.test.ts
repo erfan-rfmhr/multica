@@ -7,8 +7,10 @@ import fa from "./fa";
 describe("Persian resources", () => {
   it("uses Persian translations and falls back to English for missing keys and namespaces", () => {
     const i18n = createI18n("fa", { en, fa });
-    expect(i18n.t("save", { ns: "common" })).toBe("ذخیره");
-    expect(i18n.t("not_found.title", { ns: "common" })).toBe("Page not found");
-    expect(i18n.t("preferences.language.english", { ns: "settings" })).toBe("English");
+    const common = i18n.getFixedT(null, "common");
+    const settings = i18n.getFixedT(null, "settings");
+    expect(common(($) => $.save)).toBe("ذخیره");
+    expect(common(($) => $.not_found.title)).toBe("Page not found");
+    expect(settings(($) => $.preferences.language.english)).toBe("English");
   });
 });
