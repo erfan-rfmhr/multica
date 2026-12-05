@@ -204,6 +204,7 @@ export function TimeInput({
   return (
     <div
       data-slot="time-input"
+      dir="ltr"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           hourRef.current?.focus();

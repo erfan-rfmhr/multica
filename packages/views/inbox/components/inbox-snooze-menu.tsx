@@ -153,7 +153,7 @@ function SnoozeChoices({
       <DropdownMenuItem closeOnClick={false} onClick={onPick}>
         <CalendarDays className="size-4" />
         {t(($) => $.snooze.pick_time)}
-        <ChevronRight className="ml-auto size-4 text-muted-foreground" />
+        <ChevronRight className="ms-auto size-4 text-muted-foreground rtl:rotate-180" />
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       <p className="px-2 py-1 text-caption text-muted-foreground">{t(($) => $.snooze.hint)}</p>
@@ -193,7 +193,7 @@ function SnoozeTimePicker({
     >
       <div className="flex items-center gap-1 px-1 pt-1">
         <Button size="icon-xs" variant="ghost" aria-label={t(($) => $.snooze.picker_back)} onClick={onBack}>
-          <ArrowLeft />
+          <ArrowLeft className="rtl:rotate-180" />
         </Button>
         <span className="text-label font-medium">{t(($) => $.snooze.picker_title)}</span>
       </div>

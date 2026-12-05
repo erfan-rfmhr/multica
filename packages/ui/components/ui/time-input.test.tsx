@@ -35,6 +35,21 @@ function mount(initial = "09:30", props: Partial<TimeInputProps> = {}) {
 }
 
 describe("TimeInput keyboard editing", () => {
+  it("keeps hours before minutes and arrow navigation consistent in RTL", () => {
+    const { container } = render(
+      <div dir="rtl"><TimeInput value="09:30" onChange={vi.fn()} /></div>,
+    );
+    const control = container.querySelector('[data-slot="time-input"]');
+    expect(control).toHaveAttribute("dir", "ltr");
+    const hour = screen.getByLabelText("Hour");
+    const minute = screen.getByLabelText("Minute");
+    act(() => hour.focus());
+    fireEvent.keyDown(hour, { key: "ArrowRight" });
+    expect(minute).toHaveFocus();
+    fireEvent.keyDown(minute, { key: "ArrowLeft" });
+    expect(hour).toHaveFocus();
+  });
+
   for (const modifier of ["ctrlKey", "metaKey", "altKey"] as const) {
     for (const segment of ["hour", "minute"] as const) {
       it(`leaves ${modifier} shortcuts on the ${segment} to the browser or owner`, () => {
