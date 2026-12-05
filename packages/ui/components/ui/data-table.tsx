@@ -344,6 +344,7 @@ export function DataTable<TData>({
   // instead of once per scroll event, and React bails out on the repeats.
   const [isScrolledHorizontally, setIsScrolledHorizontally] =
     React.useState(false);
+  const [isRtl, setIsRtl] = React.useState(false);
 
   // Where the frozen block ends, in the scroll container's own coordinates.
   const [pinnedEdge, setPinnedEdge] = React.useState<number | null>(null);
@@ -352,11 +353,13 @@ export function DataTable<TData>({
     const element = scrollRef.current;
     if (!element) return;
     const sync = () => {
-      setIsScrolledHorizontally(element.scrollLeft > 0);
+      const rtl = getComputedStyle(element).direction === "rtl";
+      setIsRtl(rtl);
+      setIsScrolledHorizontally(element.scrollLeft !== 0);
       const edge = element.querySelector("thead th[data-pinned-edge]");
       setPinnedEdge(
         edge
-          ? edge.getBoundingClientRect().right -
+          ? (rtl ? edge.getBoundingClientRect().left : edge.getBoundingClientRect().right) -
               element.getBoundingClientRect().left
           : null,
       );
@@ -581,9 +584,9 @@ export function DataTable<TData>({
           data-slot="data-table-pinned-shadow"
           className="pointer-events-none absolute inset-y-0 w-3"
           style={{
-            left: `${pinnedEdge}px`,
+            left: `${pinnedEdge - (isRtl ? 12 : 0)}px`,
             background:
-              "linear-gradient(to right, color-mix(in oklab, var(--foreground) 7%, transparent), transparent)",
+              `linear-gradient(to ${isRtl ? "left" : "right"}, color-mix(in oklab, var(--foreground) 7%, transparent), transparent)`,
           }}
         />
       )}

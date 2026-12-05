@@ -280,6 +280,30 @@ describe("DataTable column resize", () => {
     ).toBe("200px");
   });
 
+  it("pins the first column and casts its shadow toward the left in RTL", () => {
+    render(<ResizableTable onSizingChange={vi.fn()} pinFirstColumn />);
+
+    const scroller = document.querySelector<HTMLElement>(".overflow-auto")!;
+    scroller.style.direction = "rtl";
+    const edge = document.querySelector<HTMLElement>("thead th[data-pinned-edge]")!;
+    edge.getBoundingClientRect = () =>
+      ({ left: 700, right: 850, width: 150 }) as DOMRect;
+    scroller.getBoundingClientRect = () =>
+      ({ left: 40, right: 900, width: 860 }) as DOMRect;
+
+    expect(edge.style.insetInlineStart).toBe("0px");
+    scroller.scrollLeft = -120;
+    act(() => {
+      scroller.dispatchEvent(new Event("scroll"));
+    });
+
+    const shadow = document.querySelector<HTMLElement>(
+      '[data-slot="data-table-pinned-shadow"]',
+    )!;
+    expect(shadow.style.left).toBe("648px");
+    expect(shadow.style.background).toContain("to left");
+  });
+
   it("covers the viewport with a cursor layer only while dragging", () => {
     const { handle } = setup();
     const overlay = () =>
