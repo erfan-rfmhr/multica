@@ -16,9 +16,13 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     await expect(page.locator('[data-slot="card-title"]')).toHaveText("ورود به Multica");
     const email = page.locator("#login-email");
+    await page.waitForFunction(() => {
+      const input = document.querySelector("#login-email");
+      return input && Object.keys(input).some((key) => key.startsWith("__reactProps$"));
+    });
     await email.fill("person@example.com");
     await expect(email).toHaveCSS("direction", "ltr");
-    await expect(page.locator('button[type="submit"][form="login-form"]')).toBeVisible();
+    await expect(page.locator('button[type="submit"][form="login-form"]')).toBeEnabled();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     for (const control of [email, page.locator('button[type="submit"][form="login-form"]')]) {
       const box = await control.boundingBox();
