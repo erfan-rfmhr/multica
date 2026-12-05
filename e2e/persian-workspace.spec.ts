@@ -303,3 +303,36 @@ for (const width of [390, 1440]) {
     }
   });
 }
+
+test("Persian calendar selects and saves the displayed day on a phone", async ({ page, context, baseURL }) => {
+  if (!baseURL) throw new Error("A base URL is required");
+  const api = await createTestApi();
+  try {
+    const [workspace] = await api.getWorkspaces();
+    const issue = await api.createIssue("Persian date selection", { due_date: "2026-03-21" });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await context.addCookies([{ name: "multica-locale", value: "fa", url: baseURL }]);
+    await page.addInitScript((token) => localStorage.setItem("multica_token", token), api.getToken()!);
+    await page.goto(`/${workspace.slug}/issues/${issue.identifier}`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: "Toggle right sidebar", exact: true }).click({ timeout: 30000 });
+    const sheet = page.locator('[data-slot="sheet-content"][data-side="left"]');
+    const initialLabel = new Date(Date.UTC(2026, 2, 21)).toLocaleDateString("fa", { month: "short", day: "numeric", timeZone: "UTC" });
+    await sheet.getByRole("button", { name: initialLabel, exact: true }).click();
+    const calendar = page.locator('[data-slot="calendar"]');
+    await expect(calendar).toBeVisible({ timeout: 30000 });
+    await expect(calendar).toHaveAttribute("dir", "rtl");
+    await expect(calendar).toContainText("فروردین");
+    const box = await calendar.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(390);
+    const day = await page.evaluate(() => new Date(2026, 2, 22).toLocaleDateString("fa-IR"));
+    await calendar.locator(`button[data-day="${day}"]`).click();
+    await expect(calendar).toBeHidden();
+    const newLabel = new Date(Date.UTC(2026, 2, 22)).toLocaleDateString("fa", { month: "short", day: "numeric", timeZone: "UTC" });
+    await expect(sheet.getByRole("button", { name: newLabel, exact: true })).toBeVisible();
+    await expect.poll(async () => (await api.getIssue(issue.id) as { due_date?: string }).due_date).toMatch(/^2026-03-22/);
+  } finally {
+    await api.cleanup();
+  }
+});
