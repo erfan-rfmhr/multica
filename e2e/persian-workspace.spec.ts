@@ -85,3 +85,57 @@ test("Persian issue properties open from the left on a phone", async ({ page, co
     await api.cleanup();
   }
 });
+
+test("issue titles follow their own writing direction in Persian", async ({ page, context, baseURL }) => {
+  if (!baseURL) throw new Error("A base URL is required");
+  const api = await createTestApi();
+  try {
+    const [workspace] = await api.getWorkspaces();
+    if (!workspace) throw new Error("A workspace is required");
+    const issue = await api.createIssue("Review MULT-123.");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await context.addCookies([{ name: "multica-locale", value: "fa", url: baseURL }]);
+    await page.addInitScript((token) => localStorage.setItem("multica_token", token), api.getToken()!);
+    await page.goto(`/${workspace.slug}/issues/${issue.identifier}`, { waitUntil: "domcontentloaded" });
+    const title = page.locator('[data-mc="issue-title"]');
+    const preview = title.getByRole("button", { name: "Review MULT-123." });
+    await expect(preview).toHaveAttribute("dir", "auto", { timeout: 20000 });
+    await expect(preview).toHaveCSS("direction", "ltr");
+    await preview.click();
+    const editor = title.getByRole("textbox");
+    await expect(editor).toHaveAttribute("dir", "auto");
+    await expect(editor).toHaveCSS("direction", "ltr");
+    await editor.fill("بررسی MULT-123");
+    await expect(editor).toHaveCSS("direction", "rtl");
+  } finally {
+    await api.cleanup();
+  }
+});
+
+test("Persian language settings remain usable on a narrow phone", async ({ page, context, baseURL }) => {
+  if (!baseURL) throw new Error("A base URL is required");
+  const api = await createTestApi();
+  try {
+    const [workspace] = await api.getWorkspaces();
+    if (!workspace) throw new Error("A workspace is required");
+    await page.setViewportSize({ width: 320, height: 844 });
+    await context.addCookies([{ name: "multica-locale", value: "fa", url: baseURL }]);
+    await page.addInitScript((token) => localStorage.setItem("multica_token", token), api.getToken()!);
+    await page.goto(`/${workspace.slug}/settings?tab=preferences`, { waitUntil: "domcontentloaded" });
+    const navigation = page.locator("#settings-navigation");
+    await expect(navigation).toBeVisible({ timeout: 20000 });
+    const language = page.getByRole("combobox", { name: "Language", exact: true });
+    await expect(language).toContainText("فارسی");
+    await language.click();
+    await expect(page.getByRole("option", { name: "English", exact: true })).toBeVisible();
+    const popup = page.locator('[data-slot="select-content"]');
+    const box = await popup.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(320);
+    await page.keyboard.press("Escape");
+    await expect(popup).toBeHidden();
+  } finally {
+    await api.cleanup();
+  }
+});

@@ -175,6 +175,7 @@ const TitleEditor = forwardRef<TitleEditorRef, TitleEditorProps>(
         attributes: {
           class: cn("title-editor outline-none", className),
           role: "textbox",
+          dir: "auto",
           "aria-multiline": "false",
           "aria-label": placeholderText || t(($) => $.title_editor.title_aria_label),
         },
