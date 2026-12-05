@@ -173,14 +173,14 @@ function Themes() {
           <div className="relative min-w-0 flex-1">
             <Search
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground"
+              className="pointer-events-none absolute top-1/2 start-2.5 size-3.5 -translate-y-1/2 text-muted-foreground"
             />
             <Input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t(($) => $.appearance.store.search)}
               aria-label={t(($) => $.appearance.store.search)}
-              className="pl-8"
+              className="ps-8"
             />
           </div>
           {storeEnabled ? (
@@ -395,7 +395,7 @@ function StoreThemeCard({ theme }: { theme: StoreTheme }) {
         <>
           <Screenshot theme={theme} mode={mode} />
           {supported.length > 1 ? (
-            <div className="absolute right-1.5 bottom-1.5 rounded-md bg-surface-raised/90 shadow-sm backdrop-blur">
+            <div className="absolute end-1.5 bottom-1.5 rounded-md bg-surface-raised/90 shadow-sm backdrop-blur">
               <SegmentedToggle<StoreThemeMode>
                 value={mode}
                 onChange={setMode}
@@ -415,7 +415,7 @@ function StoreThemeCard({ theme }: { theme: StoreTheme }) {
         <Button
           variant="ghost"
           size="icon-xs"
-          className="-mr-1.5 ml-auto text-muted-foreground"
+          className="-me-1.5 ms-auto text-muted-foreground"
           onClick={() => openExternal(`https://github.com/${theme.repo}`)}
           title={theme.repo}
           aria-label={t(($) => $.appearance.store.source, { repo: theme.repo })}

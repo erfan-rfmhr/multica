@@ -140,6 +140,13 @@ test("Persian language settings remain usable on a narrow phone", async ({ page,
     expect(box!.x + box!.width).toBeLessThanOrEqual(320);
     await page.keyboard.press("Escape");
     await expect(popup).toBeHidden();
+    const issueFields = page.locator("table").filter({ has: page.getByRole("columnheader", { name: "Field", exact: true }) });
+    await issueFields.scrollIntoViewIfNeeded();
+    const tableBox = await issueFields.boundingBox();
+    expect(tableBox).not.toBeNull();
+    expect(tableBox!.x).toBeGreaterThanOrEqual(0);
+    expect(tableBox!.x + tableBox!.width).toBeLessThanOrEqual(320);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   } finally {
     await api.cleanup();
   }
