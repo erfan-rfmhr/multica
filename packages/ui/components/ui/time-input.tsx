@@ -12,6 +12,13 @@ function pad2(n: number): string {
   return n.toString().padStart(2, "0");
 }
 
+function digitKey(key: string): string | null {
+  if (/^[0-9]$/.test(key)) return key;
+  if (/^[۰-۹]$/.test(key)) return String(key.charCodeAt(0) - "۰".charCodeAt(0));
+  if (/^[٠-٩]$/.test(key)) return String(key.charCodeAt(0) - "٠".charCodeAt(0));
+  return null;
+}
+
 function getValidNumber(
   raw: string,
   { max, min = 0, loop = false }: { max: number; min?: number; loop?: boolean },
@@ -102,18 +109,19 @@ const SegmentInput = React.forwardRef<HTMLInputElement, SegmentInputProps>(funct
       setPendingFirst(null);
       return;
     }
-    if (e.key >= "0" && e.key <= "9") {
+    const digit = digitKey(e.key);
+    if (digit !== null) {
       e.preventDefault();
       if (pendingFirst !== null) {
-        onValueChange(getValidNumber(pendingFirst + e.key, { max, min }));
+        onValueChange(getValidNumber(pendingFirst + digit, { max, min }));
         setPendingFirst(null);
         onRightFocus?.();
       } else {
         // The first digit is clamped for display but remembered raw: in a
         // segment starting at 09, a typed "1" must still show something legal
         // while staying the tens digit of the 15 the user is halfway through.
-        onValueChange(getValidNumber("0" + e.key, { max, min }));
-        setPendingFirst(e.key);
+        onValueChange(getValidNumber("0" + digit, { max, min }));
+        setPendingFirst(digit);
       }
       return;
     }

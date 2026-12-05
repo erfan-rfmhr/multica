@@ -35,6 +35,21 @@ function mount(initial = "09:30", props: Partial<TimeInputProps> = {}) {
 }
 
 describe("TimeInput keyboard editing", () => {
+  it.each([
+    ["Persian", "۱", "۵", "۴", "۵"],
+    ["Arabic-Indic", "١", "٥", "٤", "٥"],
+    ["mixed", "۱", "5", "٤", "5"],
+  ])("accepts %s digits for hours and minutes", (_script, h1, h2, m1, m2) => {
+    const h = mount();
+    act(() => h.hour.focus());
+    fireEvent.keyDown(h.hour, { key: h1 });
+    fireEvent.keyDown(h.hour, { key: h2 });
+    expect(h.minute()).toHaveFocus();
+    fireEvent.keyDown(h.minute(), { key: m1 });
+    fireEvent.keyDown(h.minute(), { key: m2 });
+    expect(h.value()).toBe("15:45");
+  });
+
   it("keeps hours before minutes and arrow navigation consistent in RTL", () => {
     const { container } = render(
       <div dir="rtl"><TimeInput value="09:30" onChange={vi.fn()} /></div>,
