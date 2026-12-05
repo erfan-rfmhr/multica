@@ -198,6 +198,7 @@ function SnoozeTimePicker({
         <span className="text-label font-medium">{t(($) => $.snooze.picker_title)}</span>
       </div>
       <LazyCalendar
+        calendarSystem={locale.startsWith("fa") ? "persian" : "gregory"}
         mode="single"
         required
         autoFocus

@@ -13,6 +13,23 @@ function dayButton(container: HTMLElement, date: Date) {
 }
 
 describe("Calendar keyboard focus", () => {
+  it("shows and selects Persian calendar days as the same underlying dates", () => {
+    const selected = new Date(2026, 2, 21);
+    const onSelect = vi.fn();
+    const { container } = render(
+      <DirectionProvider direction="rtl">
+        <Calendar calendarSystem="persian" mode="single" required selected={selected} defaultMonth={selected} onSelect={onSelect} />
+      </DirectionProvider>,
+    );
+    const day = container.querySelector<HTMLButtonElement>(
+      `button[data-day="${selected.toLocaleDateString("fa-IR")}"]`,
+    );
+    expect(day).not.toBeNull();
+    expect(container.textContent).toContain("فروردین");
+    fireEvent.click(day!);
+    expect(onSelect.mock.calls[0]?.[0]).toEqual(selected);
+  });
+
   it.each([
     ["ArrowLeft", new Date(2026, 10, 6)],
     ["ArrowRight", new Date(2026, 10, 4)],

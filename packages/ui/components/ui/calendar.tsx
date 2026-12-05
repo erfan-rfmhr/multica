@@ -7,11 +7,16 @@ import {
   type DayButton,
   type Locale,
 } from "react-day-picker"
+import { DayPicker as PersianDayPicker, faIR } from "react-day-picker/persian"
 
 import { cn } from "@multica/ui/lib/utils"
 import { Button, buttonVariants } from "@multica/ui/components/ui/button"
 import { ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon } from "@multica/ui/icons"
 import { useDirection } from "@multica/ui/components/ui/direction-provider"
+
+function PersianCalendar(props: React.ComponentProps<typeof DayPicker>) {
+  return <PersianDayPicker {...props} locale={{ ...faIR, ...props.locale }} />
+}
 
 function Calendar({
   className,
@@ -21,17 +26,21 @@ function Calendar({
   buttonVariant = "ghost",
   locale,
   dir,
+  calendarSystem = "gregory",
   formatters,
   components,
   ...props
 }: React.ComponentProps<typeof DayPicker> & {
   buttonVariant?: React.ComponentProps<typeof Button>["variant"]
+  calendarSystem?: "gregory" | "persian"
 }) {
   const defaultClassNames = getDefaultClassNames()
   const direction = useDirection()
+  const Picker = calendarSystem === "persian" ? PersianCalendar : DayPicker
+  const calendarLocale = locale ?? (calendarSystem === "persian" ? faIR : undefined)
 
   return (
-    <DayPicker
+    <Picker
       showOutsideDays={showOutsideDays}
       dir={dir ?? direction}
       className={cn(
@@ -39,10 +48,10 @@ function Calendar({
         className
       )}
       captionLayout={captionLayout}
-      locale={locale}
+      locale={calendarLocale}
       formatters={{
         formatMonthDropdown: (date) =>
-          date.toLocaleString(locale?.code, { month: "short" }),
+          date.toLocaleString(calendarLocale?.code, { month: "short" }),
         ...formatters,
       }}
       classNames={{
@@ -164,7 +173,7 @@ function Calendar({
           )
         },
         DayButton: ({ ...props }) => (
-          <CalendarDayButton locale={locale} {...props} />
+          <CalendarDayButton locale={calendarLocale} {...props} />
         ),
         WeekNumber: ({ children, ...props }) => {
           return (

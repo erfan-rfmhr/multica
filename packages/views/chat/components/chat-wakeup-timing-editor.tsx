@@ -197,6 +197,7 @@ export function WakeupTimingEditor({
       {custom && (
         <div className="flex flex-col rounded-md border border-surface-border bg-surface">
           <LazyCalendar
+            calendarSystem={locale.startsWith("fa") ? "persian" : "gregory"}
             mode="single"
             required
             selected={custom.day}

@@ -133,7 +133,7 @@ import {
 import { actorFilterKey, type IssueViewBaseline } from "@multica/core/issue-views/baseline";
 import { dateOnlyToLocalDate, formatDateOnly, toDateOnly } from "@multica/core/issues/date";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@multica/ui/components/ui/tooltip";
-import { useT } from "../../i18n";
+import { useLocale, useT } from "../../i18n";
 import { useStatusOptions } from "../utils/status-options";
 import { useColumnStatuses } from "../surface/column-statuses-context";
 import { matchesPinyin } from "../../editor/extensions/pinyin-match";
@@ -770,6 +770,7 @@ function DateSubContent({
   onChange: (filter: IssueDateFilter | null) => void;
 }) {
   const { t } = useT("issues");
+  const locale = useLocale();
   const [field, setField] = useState<IssueDateField>(value?.field ?? "created_at");
   // Controlled so Apply can dismiss the calendar while the filter menu
   // itself stays open (menu-wide rule: filter edits never close the menu).
@@ -845,8 +846,9 @@ function DateSubContent({
               </Button>
             }
           />
-          <PopoverContent align="start" side="right" className="w-auto gap-0 p-0">
+          <PopoverContent align="start" side="inline-end" className="w-auto gap-0 p-0">
             <LazyCalendar
+              calendarSystem={locale.startsWith("fa") ? "persian" : "gregory"}
               autoFocus
               mode="range"
               selected={range}
