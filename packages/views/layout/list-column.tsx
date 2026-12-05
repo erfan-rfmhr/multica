@@ -101,7 +101,7 @@ export function ListColumn({
           }}
           className={cn(
             "flex h-full shrink-0 flex-col overflow-hidden",
-            floating ? NAV_PEEK_CLASS : cn("border-r", innerClassName),
+            floating ? NAV_PEEK_CLASS : cn("border-e", innerClassName),
             peekExiting && "pointer-events-none",
             WIDTH_CLASS[width],
           )}

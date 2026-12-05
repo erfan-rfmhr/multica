@@ -31,3 +31,8 @@ export interface LocaleAdapter {
   getSystemPreferences(): string[];
   persist(locale: SupportedLocale): void;
 }
+
+/** Text direction for the shared web and desktop interface. */
+export function localeDirection(locale: SupportedLocale): "ltr" | "rtl" {
+  return locale === "fa" ? "rtl" : "ltr";
+}

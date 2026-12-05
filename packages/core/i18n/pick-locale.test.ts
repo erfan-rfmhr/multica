@@ -100,3 +100,11 @@ describe("pickLocale", () => {
     expect(pickLocale(adapter)).toBe("zh-Hans");
   });
 });
+
+describe("localeDirection", () => {
+  it("sets Persian right-to-left and English left-to-right", async () => {
+    const { localeDirection } = await import("./types");
+    expect(localeDirection("fa")).toBe("rtl");
+    expect(localeDirection("en")).toBe("ltr");
+  });
+});

@@ -654,3 +654,12 @@ html[data-resizing] [data-right-sidebar-panel] {
 ::highlight(doc-comment-active) {
   background-color: color-mix(in oklch, var(--warning) 42%, transparent);
 }
+
+/* Source code and terminal output retain their natural left-to-right order. */
+[dir="rtl"] pre,
+[dir="rtl"] input[type="email"],
+[dir="rtl"] input[type="url"],
+[dir="rtl"] input[type="tel"] {
+  direction: ltr;
+  text-align: left;
+}

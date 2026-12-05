@@ -10,7 +10,8 @@ function stringsIn(value: unknown): string[] {
 
 // Runtime setup copy is not rendered on /login. A distinctive phrase from
 // each dictionary identifies its downloaded JS even when chunk names change.
-const markers = SUPPORTED_LOCALES.map((locale) => {
+// Persian is being translated incrementally and does not have this namespace yet.
+const markers = SUPPORTED_LOCALES.filter((locale) => locale !== "fa").map((locale) => {
   const namespace: unknown = JSON.parse(
     readFileSync(
       new URL(`../packages/views/locales/${locale}/runtimes.json`, import.meta.url),

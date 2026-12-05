@@ -54,6 +54,7 @@ vi.mock("@multica/core/platform", () => ({
 
 vi.mock("@multica/core/i18n", () => ({
   pickLocale: () => "en",
+  localeDirection: () => "ltr",
 }));
 
 vi.mock("@multica/core/auth", () => ({

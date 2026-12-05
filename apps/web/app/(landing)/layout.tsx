@@ -16,7 +16,7 @@ export default async function LandingLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(siteJsonLd) }}
       />
-      <div className="landing-light h-full overflow-x-hidden overflow-y-auto bg-white">
+      <div dir="ltr" className="landing-light h-full overflow-x-hidden overflow-y-auto bg-white">
         <LocaleProvider initialLocale={initialLocale}>
           <LocaleSuggestion />
           {children}

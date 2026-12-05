@@ -104,6 +104,19 @@ describe("SpacePanel", () => {
     expect(panel()).toHaveAttribute("data-state", "expanded");
   });
 
+  it("grows a right-to-left panel when dragged left", () => {
+    renderPanel();
+    const element = panel() as HTMLElement;
+    element.style.direction = "rtl";
+    vi.spyOn(element, "getBoundingClientRect").mockReturnValue({ width: 240 } as DOMRect);
+    const handle = screen.getByRole("button", { name: "Toggle left sidebar" });
+    fireEvent.pointerDown(handle, { button: 0, isPrimary: true, pointerId: 1, clientX: 240 });
+    fireEvent.pointerMove(document, { pointerId: 1, clientX: 180 });
+    expect(element.style.getPropertyValue("--sidebar-width")).toBe("300px");
+    fireEvent.pointerUp(document, { pointerId: 1, clientX: 180 });
+    expect(localStorage.getItem("sidebar_width")).toBe("300");
+  });
+
   it("previews a hovered space over the page while collapsed", () => {
     vi.useFakeTimers();
     try {

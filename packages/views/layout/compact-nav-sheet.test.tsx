@@ -73,6 +73,16 @@ describe("CompactNavSheet content", () => {
     expect(getByTestId("panel-work")).toBeInTheDocument();
   });
 
+  it("opens from the right for Persian and the left for English", () => {
+    state.openMobile = true;
+    const { unmount } = renderWithI18n(<CompactNavSheet />, { locale: "fa" });
+    expect(document.querySelector('[data-slot="compact-nav-sheet"]')).toHaveAttribute("data-side", "right");
+    expect(document.querySelector('[data-slot="compact-nav-sheet"]')).toHaveAttribute("dir", "rtl");
+    unmount();
+    renderWithI18n(<CompactNavSheet />, { locale: "en" });
+    expect(document.querySelector('[data-slot="compact-nav-sheet"]')).toHaveAttribute("data-side", "left");
+  });
+
   it("renders nothing above the compact breakpoint", () => {
     state.isCompact = false;
     state.openMobile = true;
