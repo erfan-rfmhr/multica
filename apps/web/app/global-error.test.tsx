@@ -80,6 +80,7 @@ describe("resolveEmergencyLocale", () => {
   it.each([
     { locale: "zh-Hans", lang: "zh-CN", title: "出现了问题", reload: "重新加载" },
     { locale: "fr", lang: "fr-FR", title: "Une erreur s'est produite", reload: "Recharger" },
+    { locale: "fa", lang: "fa", title: "مشکلی پیش آمد", reload: "بارگذاری دوباره" },
   ])("hydrates in $locale from the cookie when the browser uses another language", async ({ locale, lang, title, reload }) => {
     document.cookie = `${LOCALE_COOKIE}=${locale};path=/`;
     setBrowserLanguages(["ja-JP"]);
@@ -87,6 +88,7 @@ describe("resolveEmergencyLocale", () => {
     const { onRecoverableError } = await hydrateGlobalError("ja-JP");
 
     expect(document.documentElement.lang).toBe(lang);
+    expect(document.documentElement.dir).toBe(locale === "fa" ? "rtl" : "ltr");
     expect(document.body).toHaveTextContent(title);
     expect(document.querySelector("button")).toHaveTextContent(reload);
     expect(document.body).not.toHaveTextContent("Something went wrong");

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { captureException } from "@multica/core/analytics";
-import type { SupportedLocale } from "@multica/core/i18n";
+import { localeDirection, type SupportedLocale } from "@multica/core/i18n";
 import { resolveEmergencyLocale } from "./emergency-locale";
 import { HTML_LANG } from "@/lib/html-lang";
 
@@ -32,6 +32,7 @@ export default function GlobalError({
   return (
     <html
       lang={locale ? HTML_LANG[locale] : undefined}
+      dir={locale ? localeDirection(locale) : undefined}
       suppressHydrationWarning
     >
       <body
@@ -76,6 +77,11 @@ const EMERGENCY_COPY = {
     title: "Something went wrong",
     description: "The page hit an unexpected error. Try reloading.",
     reload: "Reload",
+  },
+  fa: {
+    title: "مشکلی پیش آمد",
+    description: "خطایی غیرمنتظره در صفحه رخ داد. صفحه را دوباره بارگذاری کنید.",
+    reload: "بارگذاری دوباره",
   },
   "zh-Hans": {
     title: "出现了问题",
