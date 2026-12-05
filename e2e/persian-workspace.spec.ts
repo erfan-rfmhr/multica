@@ -97,6 +97,10 @@ test("issue titles follow their own writing direction in Persian", async ({ page
     await context.addCookies([{ name: "multica-locale", value: "fa", url: baseURL }]);
     await page.addInitScript((token) => localStorage.setItem("multica_token", token), api.getToken()!);
     await page.goto(`/${workspace.slug}/issues/${issue.identifier}`, { waitUntil: "domcontentloaded" });
+    const header = page.locator('[data-mc="page-header"]');
+    const identifier = header.locator('bdi[dir="ltr"]', { hasText: issue.identifier });
+    await expect(identifier).toBeVisible({ timeout: 20000 });
+    await expect(identifier).toHaveCSS("direction", "ltr");
     const title = page.locator('[data-mc="issue-title"]');
     const preview = title.getByRole("button", { name: "Review MULT-123." });
     await expect(preview).toHaveAttribute("dir", "auto", { timeout: 20000 });

@@ -3628,7 +3628,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
                   category={issueStatusCategory(parentIssue) ?? undefined}
                   className="h-3.5 w-3.5 shrink-0"
                 />
-                <span className="text-muted-foreground shrink-0">{parentIssue.identifier}</span>
+                <bdi dir="ltr" className="text-muted-foreground shrink-0">{parentIssue.identifier}</bdi>
                 <span className="truncate group-hover:text-foreground">{parentIssue.title}</span>
               </AppLink>
 
@@ -3891,7 +3891,8 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
                 className="flex min-w-0 transition-opacity hover:opacity-80"
               >
                 <span className="truncate font-medium text-foreground">
-                  {headerLeafLabel}
+                  <bdi dir="ltr">{issue.identifier}</bdi>
+                  {!isPeek && <> <bdi dir="auto">{issue.title}</bdi></>}
                 </span>
               </AppLink>
             </TruncatedTooltip>
@@ -4153,7 +4154,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
                   category={issueStatusCategory(parentIssue) ?? undefined}
                   className="h-3.5 w-3.5 shrink-0"
                 />
-              <span className="tabular-nums shrink-0">{parentIssue.identifier}</span>
+              <bdi dir="ltr" className="tabular-nums shrink-0">{parentIssue.identifier}</bdi>
               <span className="truncate group-hover/parent:text-foreground">
                 {parentIssue.title}
               </span>

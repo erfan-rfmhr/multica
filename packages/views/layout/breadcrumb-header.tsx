@@ -61,7 +61,7 @@ export function BreadcrumbHeader({ segments, leaf, actions, leading, className }
             >
               {segment.label}
             </AppLink>
-            <ChevronRight className="h-3 w-3 text-faint-foreground shrink-0" />
+            <ChevronRight className="h-3 w-3 text-faint-foreground shrink-0 rtl:rotate-180" />
           </Fragment>
         ))}
         {leaf}
