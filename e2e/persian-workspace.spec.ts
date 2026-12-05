@@ -336,3 +336,36 @@ test("Persian calendar selects and saves the displayed day on a phone", async ({
     await api.cleanup();
   }
 });
+
+test("Persian issue creation is usable on a narrow phone", async ({ page, context, baseURL }) => {
+  if (!baseURL) throw new Error("A base URL is required");
+  const api = await createTestApi();
+  try {
+    const [workspace] = await api.getWorkspaces();
+    await page.setViewportSize({ width: 320, height: 844 });
+    await context.addCookies([{ name: "multica-locale", value: "fa", url: baseURL }]);
+    await page.addInitScript((token) => {
+      localStorage.setItem("multica_token", token);
+      localStorage.setItem("multica:chat:isOpen", "false");
+      localStorage.setItem("multica_create_mode", JSON.stringify({ state: { lastMode: "manual" }, version: 0 }));
+    }, api.getToken()!);
+    await page.goto(`/${workspace.slug}/issues`, { waitUntil: "domcontentloaded" });
+    const create = page.getByRole("button", { name: "New issue", exact: true }).first();
+    await create.click({ timeout: 30000 });
+    const title = page.getByRole("textbox", { name: "Issue title" });
+    await expect(title).toBeVisible({ timeout: 30000 });
+    const dialog = page.getByRole("dialog").filter({ has: title });
+    const box = await dialog.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(320);
+    await title.fill("بررسی MULT-123");
+    await expect(title).toHaveCSS("direction", "rtl");
+    const submit = dialog.getByRole("button", { name: "Create issue", exact: true });
+    await expect(submit).toBeInViewport();
+    await submit.click();
+    await expect(dialog).toBeHidden({ timeout: 30000 });
+  } finally {
+    await api.cleanup();
+  }
+});

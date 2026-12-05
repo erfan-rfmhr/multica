@@ -128,8 +128,8 @@ function RepoUrlText({
     <Tooltip>
       <TooltipTrigger
         render={
-          <span className={cn("min-w-0 flex-1 text-left", className)}>
-            <span className="block truncate">{githubShortLabel(url)}</span>
+          <span className={cn("min-w-0 flex-1 text-start", className)}>
+            <bdi dir="ltr" className="block truncate">{githubShortLabel(url)}</bdi>
             {label && (
               <span className="block truncate text-micro text-muted-foreground">
                 {label}
@@ -520,7 +520,7 @@ export function CreateProjectModal({
         <div className="flex items-center justify-between px-5 pt-3 pb-2 shrink-0">
           <div className="flex items-center gap-1.5 text-caption">
             <span className="text-muted-foreground">{workspaceName}</span>
-            <ChevronRight className="size-3 text-faint-foreground" />
+            <ChevronRight className="size-3 text-faint-foreground rtl:rotate-180" />
             <span className="font-medium">{t(($) => $.create_project.title_breadcrumb)}</span>
           </div>
           <div className="flex items-center gap-1">
@@ -572,7 +572,7 @@ export function CreateProjectModal({
                 render={
                   <button
                     type="button"
-                    className="text-display-sm cursor-pointer rounded-lg p-1 -ml-1 hover:bg-accent/60 transition-colors"
+                    className="text-display-sm cursor-pointer rounded-lg p-1 -ms-1 hover:bg-accent/60 transition-colors"
                     aria-label={t(($) => $.create_project.icon_tooltip)}
                   >
                     {icon || "📁"}
@@ -858,14 +858,14 @@ export function CreateProjectModal({
                   {workspaceRepos.length > 0 ? (
                     <>
                       <div className="relative">
-                        <Search className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+                        <Search className="pointer-events-none absolute start-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
                         <input
                           type="text"
                           value={repoSearch}
                           onChange={(e) => setRepoSearch(e.target.value)}
                           aria-label={t(($) => $.create_project.repos_search_placeholder)}
                           placeholder={t(($) => $.create_project.repos_search_placeholder)}
-                          className="h-8 w-full rounded-md border bg-transparent pl-7 pr-2 text-caption outline-none placeholder:text-muted-foreground focus-visible:ring-1 focus-visible:ring-ring"
+                          className="h-8 w-full rounded-md border bg-transparent ps-7 pe-2 text-caption outline-none placeholder:text-muted-foreground focus-visible:ring-1 focus-visible:ring-ring"
                         />
                       </div>
                       <div className="max-h-48 space-y-1 overflow-y-auto">
@@ -992,7 +992,7 @@ export function CreateProjectModal({
                             </button>
                           </div>
                           {editingRefFor === url && (
-                            <div className="pl-5">
+                            <div className="ps-5">
                               <GithubRefField
                                 value={repoRefs[url] ?? ""}
                                 onChange={(next) => setRepoRef(url, next)}

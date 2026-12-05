@@ -741,7 +741,7 @@ export function AgentCreatePanel({
             <ShortcutKeycaps
               shortcut={sendShortcut}
               decorative
-              className="ml-1 max-sm:hidden"
+              className="ms-1 max-sm:hidden"
             />
           ) : null}
         </>
@@ -757,7 +757,7 @@ export function AgentCreatePanel({
         <div className="flex items-center justify-between px-5 pt-3 pb-2 shrink-0">
           <div className="flex items-center gap-1.5 text-caption">
             <span className="text-muted-foreground">{workspaceName}</span>
-            <ChevronRight className="size-3 text-faint-foreground" />
+            <ChevronRight className="size-3 text-faint-foreground rtl:rotate-180" />
             <span className="font-medium">{t(($) => $.create_issue.agent_breadcrumb)}</span>
           </div>
           {/* DeferredTooltip instead of Base UI Tooltip — Tooltip opens on
@@ -1024,7 +1024,7 @@ export function AgentCreatePanel({
               inert on flex items. */}
         <VoiceDialogFooter voice={voice}>
           <div className="grid grid-cols-[auto_1fr] items-center gap-x-2 gap-y-2.5 border-t px-4 py-3 shrink-0 sm:flex sm:flex-wrap">
-            <div className="flex min-h-7 items-center gap-2 sm:mr-auto">
+            <div className="flex min-h-7 items-center gap-2 sm:me-auto">
               {/* Deliberately NOT disabled while uploading: each file is its
                   own queue entry, so queueing a second one is safe and waiting
                   for the first to land just to attach the next is busywork. */}
@@ -1262,7 +1262,7 @@ function ActorChip({
         aria-pressed={selected}
         onClick={onClick}
         className={cn(
-          "inline-flex h-6 min-w-0 max-w-36 items-center gap-1.5 rounded-md pr-2 pl-1 transition-colors cursor-pointer",
+          "inline-flex h-6 min-w-0 max-w-36 items-center gap-1.5 rounded-md pe-2 ps-1 transition-colors cursor-pointer",
           selected
             ? "bg-surface-selected font-medium text-surface-selected-foreground"
             : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
