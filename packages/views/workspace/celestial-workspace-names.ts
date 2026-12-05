@@ -5,7 +5,7 @@ export interface CelestialWorkspaceName {
   names: { en: string } & Partial<Record<SupportedLocale, string>>;
 }
 
-export const CELESTIAL_WORKSPACE_NAMES = [
+export const CELESTIAL_WORKSPACE_NAMES: readonly CelestialWorkspaceName[] = [
   {
     slugBase: "alpha-centauri",
     names: {
@@ -1406,4 +1406,4 @@ export const CELESTIAL_WORKSPACE_NAMES = [
       "pt-BR": "Galáxia do Redemoinho",
     },
   },
-] satisfies readonly CelestialWorkspaceName[];
+];
