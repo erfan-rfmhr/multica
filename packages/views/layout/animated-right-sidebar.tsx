@@ -18,6 +18,7 @@ import {
 } from "@multica/core/shortcuts";
 import { isImeComposing } from "@multica/core/utils";
 import { cn } from "@multica/ui/lib/utils";
+import { useDirection } from "@multica/ui/components/ui/direction-provider";
 
 export const rightSidebarPanelMotionProps = {
   "data-right-sidebar-panel": "true",
@@ -134,9 +135,10 @@ export function AnimatedRightSidebar({
   contentClassName?: string;
 }) {
   const reduceMotion = useReducedMotion();
+  const direction = useDirection();
   return (
     <motion.div
-      animate={{ opacity: open ? 1 : 0, x: open ? 0 : 12 }}
+      animate={{ opacity: open ? 1 : 0, x: open ? 0 : direction === "rtl" ? -12 : 12 }}
       // `relative` makes this scroller the containing block of absolutely
       // positioned descendants (`sr-only` labels in the execution log, etc.).
       // Without it they resolve against an ancestor outside the scroller:
@@ -144,7 +146,7 @@ export function AnimatedRightSidebar({
       // so wheeling past the end of the comments scrolled the whole issue
       // detail up and left a blank band at the bottom (MUL-8100).
       className={cn(
-        "relative h-full overflow-x-hidden overflow-y-auto [scrollbar-gutter:stable] border-l",
+        "relative h-full overflow-x-hidden overflow-y-auto [scrollbar-gutter:stable] border-s",
         !open && "pointer-events-none",
         className,
       )}

@@ -1,5 +1,7 @@
 "use client";
 
+import { useDirection } from "@multica/ui/components/ui/direction-provider";
+
 import { useMemo, useState, useCallback, useRef, useEffect } from "react";
 import { useRegisterCommandBarContext } from "../../search/register-context";
 import { useDefaultLayout, usePanelRef } from "react-resizable-panels";
@@ -174,7 +176,7 @@ export function ProjectDetailSkeleton({
         <div
           data-testid="project-detail-skeleton-sidebar"
           className={cn(
-            "hidden shrink-0 overflow-hidden border-l p-4 [scrollbar-gutter:stable] md:block",
+            "hidden shrink-0 overflow-hidden border-s p-4 [scrollbar-gutter:stable] md:block",
             restoredSidebarPercent === undefined
               ? "w-80"
               : "min-w-[260px] max-w-[420px]",
@@ -228,6 +230,7 @@ export function ProjectDetailSkeleton({
 // ProjectDetail
 
 export function ProjectDetail({ projectId }: { projectId: string }) {
+  const direction = useDirection();
   const { t } = useT("projects");
   const wsId = useWorkspaceId();
   const wsPaths = useWorkspacePaths();
@@ -671,7 +674,7 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
         )}
         {isMobile && (
           <Sheet open={mobileSidebarOpen} onOpenChange={setMobileSidebarOpen}>
-            <SheetContent side="right" showCloseButton={false} className="w-[320px] overflow-y-auto p-4">
+            <SheetContent side={direction === "rtl" ? "left" : "right"} showCloseButton={false} className="w-[320px] overflow-y-auto p-4">
               {sidebarContent}
             </SheetContent>
           </Sheet>

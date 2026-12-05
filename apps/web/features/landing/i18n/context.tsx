@@ -9,6 +9,7 @@ import {
   useState,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { DirectionProvider } from "@multica/ui/components/ui/direction-provider";
 import { createBrowserCookieLocaleAdapter } from "@multica/core/i18n/browser";
 import { HTML_LANG } from "@/lib/html-lang";
 import { landingPathLocale, localizeHref, splitLandingLocale, stripLandingLocale } from "@/lib/landing-locale-path";
@@ -68,7 +69,7 @@ export function LocaleProvider({
 
   return (
     <LocaleContext.Provider value={{ locale, t, setLocale }}>
-      {children}
+      <DirectionProvider direction="ltr">{children}</DirectionProvider>
     </LocaleContext.Provider>
   );
 }

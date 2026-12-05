@@ -1,5 +1,7 @@
 "use client";
 
+import { useDirection } from "@multica/ui/components/ui/direction-provider";
+
 import { subIssueCreateDefaults } from "@multica/core/issues";
 import {
   issueBehavesAs,
@@ -1407,7 +1409,7 @@ export function IssueDetailSkeleton({
           </div>
         </div>
         {sidebarOpen && (
-          <div className="hidden md:block w-80 border-l p-4">
+          <div className="hidden md:block w-80 border-s p-4">
             <IssueSidebarSkeletonRows />
           </div>
         )}
@@ -1419,6 +1421,7 @@ export function IssueDetailSkeleton({
 // IssueDetail
 
 export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = true, layoutId = ISSUE_DETAIL_LAYOUT_ID, highlightCommentId: linkedCommentId, highlightRequestToken: linkedRequestToken, highlightRequestPending = false, onHighlightLanded, highlightAppRequestId, leadingAction, variant = "page", trailingActions, readsInbox = true, skipInitialRefetch = false, openDeliverable, onDeliverableLinkDone }: IssueDetailProps) {
+  const direction = useDirection();
   const isPeek = variant === "peek";
   const { t } = useT("issues");
   const { t: tCommon } = useT("common");
@@ -4788,7 +4791,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
         {detailContent}
         <Sheet open={mobileSidebarOpen} onOpenChange={setMobileSidebarOpen}>
           <SheetContent
-            side="right"
+            side={direction === "rtl" ? "left" : "right"}
             showCloseButton={false}
             className="w-[320px] overflow-y-auto [scrollbar-gutter:stable] px-2 py-4"
             onKeyDown={letSidebarSettingsDragKeysThrough}

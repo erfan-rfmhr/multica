@@ -20,5 +20,11 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(email).toHaveCSS("direction", "ltr");
     await expect(page.locator('button[type="submit"][form="login-form"]')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    for (const control of [email, page.locator('button[type="submit"][form="login-form"]')]) {
+      const box = await control.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+    }
   });
 }

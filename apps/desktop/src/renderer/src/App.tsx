@@ -1,3 +1,4 @@
+import { DirectionProvider } from "@multica/ui/components/ui/direction-provider";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { CoreProvider } from "@multica/core/platform";
@@ -603,55 +604,57 @@ export default function App() {
   }, [localeAdapter, locale]);
 
   return (
-    <MotionProvider>
-      <ThemeProvider>
-        <AppearanceSync />
-        {runtimeConfigResult.ok ? (
-          <CoreProvider
-            apiBaseUrl={runtimeConfigResult.config.apiUrl}
-            wsUrl={runtimeConfigResult.config.wsUrl}
-            onLogout={
-              windowContext.kind === "main" ? handleDaemonLogout : undefined
-            }
-            onSessionExpired={
-              windowContext.kind === "main" ? handleSessionExpired : undefined
-            }
-            identity={identity}
-            locale={locale}
-            resources={resources}
-            localeAdapter={localeAdapter}
-          >
-            <DesktopAuthSessionBridge />
-            <NativeContextMenu />
-            {windowContext.kind === "main" && <DiagnosticRouteReporter />}
-            {windowContext.kind === "main" && <WorkspaceWindowBridge />}
-            {windowContext.kind === "main" && <IssueDeepLinkBridge />}
-            {windowContext.kind === "main" && (
-              <DesktopClientUsageReporter
-                apiUrl={runtimeConfigResult.config.apiUrl}
-              />
-            )}
-            {windowContext.kind === "issue" ? (
-              <IssueWindowContent />
-            ) : (
-              <AppContent />
-            )}
-            {/* Opt-in dev status bar; see "Dev Toolbar" in CONTRIBUTING.md. */}
-            {import.meta.env.DEV &&
-              import.meta.env.VITE_DEV_TOOLBAR &&
-              windowContext.kind === "main" && (
-                <DesktopDevToolbar apiUrl={runtimeConfigResult.config.apiUrl} />
+    <DirectionProvider direction={localeDirection(locale)}>
+      <MotionProvider>
+        <ThemeProvider>
+          <AppearanceSync />
+          {runtimeConfigResult.ok ? (
+            <CoreProvider
+              apiBaseUrl={runtimeConfigResult.config.apiUrl}
+              wsUrl={runtimeConfigResult.config.wsUrl}
+              onLogout={
+                windowContext.kind === "main" ? handleDaemonLogout : undefined
+              }
+              onSessionExpired={
+                windowContext.kind === "main" ? handleSessionExpired : undefined
+              }
+              identity={identity}
+              locale={locale}
+              resources={resources}
+              localeAdapter={localeAdapter}
+            >
+              <DesktopAuthSessionBridge />
+              <NativeContextMenu />
+              {windowContext.kind === "main" && <DiagnosticRouteReporter />}
+              {windowContext.kind === "main" && <WorkspaceWindowBridge />}
+              {windowContext.kind === "main" && <IssueDeepLinkBridge />}
+              {windowContext.kind === "main" && (
+                <DesktopClientUsageReporter
+                  apiUrl={runtimeConfigResult.config.apiUrl}
+                />
               )}
-          </CoreProvider>
-        ) : (
-          <BlockingRuntimeConfigError
-            locale={locale}
-            message={runtimeConfigResult.error.message}
-          />
-        )}
-        <Toaster />
-        {windowContext.kind === "main" && <UpdateNotification />}
-      </ThemeProvider>
-    </MotionProvider>
+              {windowContext.kind === "issue" ? (
+                <IssueWindowContent />
+              ) : (
+                <AppContent />
+              )}
+              {/* Opt-in dev status bar; see "Dev Toolbar" in CONTRIBUTING.md. */}
+              {import.meta.env.DEV &&
+                import.meta.env.VITE_DEV_TOOLBAR &&
+                windowContext.kind === "main" && (
+                  <DesktopDevToolbar apiUrl={runtimeConfigResult.config.apiUrl} />
+                )}
+            </CoreProvider>
+          ) : (
+            <BlockingRuntimeConfigError
+              locale={locale}
+              message={runtimeConfigResult.error.message}
+            />
+          )}
+          <Toaster />
+          {windowContext.kind === "main" && <UpdateNotification />}
+        </ThemeProvider>
+      </MotionProvider>
+    </DirectionProvider>
   );
 }
