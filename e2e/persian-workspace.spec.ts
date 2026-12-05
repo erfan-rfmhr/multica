@@ -369,3 +369,35 @@ test("Persian issue creation is usable on a narrow phone", async ({ page, contex
     await api.cleanup();
   }
 });
+
+test("Persian expanded rich table controls fit on a narrow phone", async ({ page, context, baseURL }) => {
+  if (!baseURL) throw new Error("A base URL is required");
+  const api = await createTestApi();
+  try {
+    const [workspace] = await api.getWorkspaces();
+    const issue = await api.createIssue("RTL rich table", {
+      description: "| نام | وضعیت |\n| --- | --- |\n| مورد | باز |",
+    });
+    await page.setViewportSize({ width: 320, height: 844 });
+    await context.addCookies([{ name: "multica-locale", value: "fa", url: baseURL }]);
+    await page.addInitScript((token) => localStorage.setItem("multica_token", token), api.getToken()!);
+    await page.goto(`/${workspace.slug}/issues/${issue.identifier}`, { waitUntil: "domcontentloaded" });
+    const table = page.locator(".rich-table").first();
+    await expect(table).toBeVisible({ timeout: 30000 });
+    await table.hover();
+    await page.getByRole("button", { name: "Expand table", exact: true }).click();
+    const dialog = page.getByRole("dialog", { name: "Table", exact: true });
+    const search = dialog.getByRole("searchbox", { name: "Filter rows" });
+    await expect(search).toBeVisible();
+    for (const control of [search, dialog.getByRole("button", { name: "Copy as Markdown" }), dialog.getByRole("button", { name: "Copy as CSV" }), dialog.getByRole("button", { name: "Close" })]) {
+      const box = await control.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(320);
+    }
+    await search.fill("مورد");
+    await expect(dialog.getByText("مورد", { exact: true })).toBeVisible();
+  } finally {
+    await api.cleanup();
+  }
+});
