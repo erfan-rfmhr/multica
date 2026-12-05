@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import {
   getCoreRowModel,
   useReactTable,
@@ -89,5 +89,43 @@ describe("DataTable scroll container", () => {
       "tbody tr[aria-hidden] td",
     );
     expect(spacer?.style.height).toBe(`${500 * 40}px`);
+  });
+});
+
+describe("DataTable column resizing", () => {
+  it.each([
+    ["ltr", 130],
+    ["rtl", 70],
+  ])("grows a column when dragged towards its trailing edge in %s", (direction, endX) => {
+    vi.stubGlobal("PointerEvent", MouseEvent);
+    try {
+      const { container } = render(<Table rowCount={1} />);
+      const handle = screen.getByRole("separator", { name: "Resize Issue column" });
+      handle.style.direction = direction;
+      vi.spyOn(handle.closest("th")!, "getBoundingClientRect").mockReturnValue({ width: 150 } as DOMRect);
+
+      fireEvent.pointerDown(handle, { clientX: 100 });
+      fireEvent.pointerMove(window, { clientX: endX });
+      fireEvent.pointerUp(window);
+
+      expect(container.querySelector("table")?.style.getPropertyValue("--col-title-size")).toBe("180px");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it.each([
+    ["ltr", "ArrowRight"],
+    ["rtl", "ArrowLeft"],
+  ])("grows a column towards its trailing edge in %s", (direction, key) => {
+    const { container } = render(<Table rowCount={1} />);
+    const handle = screen.getByRole("separator", { name: "Resize Issue column" });
+    handle.style.direction = direction;
+    const header = handle.closest("th")!;
+    vi.spyOn(header, "getBoundingClientRect").mockReturnValue({ width: 150 } as DOMRect);
+
+    fireEvent.keyDown(handle, { key });
+
+    expect(container.querySelector("table")?.style.getPropertyValue("--col-title-size")).toBe("158px");
   });
 });
