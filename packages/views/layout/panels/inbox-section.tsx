@@ -493,7 +493,7 @@ export function InboxSection({
         ) : list.load === "failed" ? (
           // A list that never loaded is not an empty Inbox: say so and offer
           // another try rather than "No notifications".
-          <div role="alert" className={cn(PANEL_ROW_CLASS, "pl-[2.375rem] text-caption text-faint-foreground")}>
+          <div role="alert" className={cn(PANEL_ROW_CLASS, "ps-[2.375rem] text-caption text-faint-foreground")}>
             <span className="min-w-0 flex-1 truncate">{tInbox(($) => $.errors.load_failed)}</span>
             <button
               type="button"
@@ -505,7 +505,7 @@ export function InboxSection({
             </button>
           </div>
         ) : list.filtered ? (
-          <div className={cn(PANEL_ROW_CLASS, "pl-[2.375rem] text-caption text-faint-foreground")}>
+          <div className={cn(PANEL_ROW_CLASS, "ps-[2.375rem] text-caption text-faint-foreground")}>
             <span className="min-w-0 flex-1 truncate">{tInbox(($) => $.filters.empty)}</span>
             <button
               type="button"
@@ -516,7 +516,7 @@ export function InboxSection({
             </button>
           </div>
         ) : list.load === "loaded" ? (
-          <p className={cn(PANEL_ROW_CLASS, "pl-[2.375rem] text-caption text-faint-foreground")}>
+          <p className={cn(PANEL_ROW_CLASS, "ps-[2.375rem] text-caption text-faint-foreground")}>
             {t(($) => $.panels.work.inbox_empty)}
           </p>
         ) : null}
@@ -557,7 +557,7 @@ export function InboxSection({
           <button
             type="button"
             aria-expanded={expanded}
-            className={cn(PANEL_ROW_CLASS, panelRowStateClass(false), "pl-[2.375rem] text-caption")}
+            className={cn(PANEL_ROW_CLASS, panelRowStateClass(false), "ps-[2.375rem] text-caption")}
             onClick={() => setExpanded(!expanded)}
           >
             {expanded
@@ -824,7 +824,7 @@ function InboxSectionActions({
       >
         <MoreHorizontal className="size-3.5" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent side="right" align="start" className="w-auto min-w-48">
+      <DropdownMenuContent side="inline-end" align="start" className="w-auto min-w-48">
         <DropdownMenuItem onClick={onOpenFilter}>
           <Filter className="size-4" />
           {tIssues(($) => $.filters.tooltip)}
@@ -1072,7 +1072,7 @@ const InboxRow = memo(function InboxRow({
             !compact && "items-start py-1.5",
             // The agents hold the same right-edge slot as a tree row's avatars;
             // a compact unread row ends with its dot, which keeps the other dots' column.
-            agents && !(compact && unread) && "pr-2",
+            agents && !(compact && unread) && "pe-2",
           )}
         >
           {statusIcon ||
@@ -1096,8 +1096,8 @@ const InboxRow = memo(function InboxRow({
               ISSUE_ROW_LINK_CLASS,
               compact ? "gap-2.5" : "flex-col items-stretch gap-0",
               // Room for the snooze button beside the archive one.
-              item.issue_id && !settled && "group-focus-within/inbox:pr-5 group-hover/inbox:pr-5",
-              snoozeOpen && "pr-5",
+              item.issue_id && !settled && "group-focus-within/inbox:pe-5 group-hover/inbox:pe-5",
+              snoozeOpen && "pe-5",
             )}
           >
             {compact ? (
@@ -1150,7 +1150,7 @@ const InboxRow = memo(function InboxRow({
           </AppLink>
         </HoverCardTrigger>
         <HoverCardContent
-          side="right"
+          side="inline-end"
           align="start"
           sideOffset={12}
           alignOffset={-8}
@@ -1184,7 +1184,7 @@ const InboxRow = memo(function InboxRow({
           open={snoozeOpen}
           onOpenChange={setSnoozeOpen}
           onSnooze={onSnooze}
-          side="right"
+          side="inline-end"
           align="start"
           trigger={
             <button
@@ -1193,7 +1193,7 @@ const InboxRow = memo(function InboxRow({
               title={snoozeLabel}
               className={cn(
                 rowButtonClass(compact),
-                "right-7",
+                "end-7",
                 snoozeOpen && "pointer-events-auto opacity-100 bg-surface-selected text-foreground",
               )}
               onClick={(event) => event.stopPropagation()}
@@ -1208,7 +1208,7 @@ const InboxRow = memo(function InboxRow({
           <button
             type="button"
             aria-label={archiveLabel}
-            className={cn(rowButtonClass(compact), "right-1.5", snoozeOpen && "pointer-events-auto opacity-100")}
+            className={cn(rowButtonClass(compact), "end-1.5", snoozeOpen && "pointer-events-auto opacity-100")}
             onClick={(event) => {
               event.preventDefault();
               event.stopPropagation();
@@ -1284,7 +1284,7 @@ function SectionMoreButton({ expanded, hidden, onToggle }: { expanded: boolean; 
     <button
       type="button"
       aria-expanded={expanded}
-      className={cn(PANEL_ROW_CLASS, panelRowStateClass(false), "pl-[2.375rem] text-caption")}
+      className={cn(PANEL_ROW_CLASS, panelRowStateClass(false), "ps-[2.375rem] text-caption")}
       onClick={onToggle}
     >
       {expanded ? t(($) => $.sidebar.show_fewer_pins) : t(($) => $.sidebar.show_more_pins, { count: hidden })}
@@ -1295,7 +1295,7 @@ function SectionMoreButton({ expanded, hidden, onToggle }: { expanded: boolean; 
 /** A quiet line in place of a tab's rows: empty, or failed with another try. */
 function SectionNote({ children, retry }: { children: ReactNode; retry?: { label: string; busy: boolean; run: () => void } }) {
   return (
-    <div role={retry ? "alert" : undefined} className={cn(PANEL_ROW_CLASS, "pl-[2.375rem] text-caption text-faint-foreground")}>
+    <div role={retry ? "alert" : undefined} className={cn(PANEL_ROW_CLASS, "ps-[2.375rem] text-caption text-faint-foreground")}>
       <span className="min-w-0 flex-1 truncate">{children}</span>
       {retry && (
         <button
@@ -1413,7 +1413,7 @@ function SnoozedSectionRow({
           data-issue-id={entry.issue_id}
           draggable={false}
           aria-current={active ? "page" : undefined}
-          className={cn(ISSUE_ROW_LINK_CLASS, "gap-2.5 group-focus-within/inbox:pr-5 group-hover/inbox:pr-5")}
+          className={cn(ISSUE_ROW_LINK_CLASS, "gap-2.5 group-focus-within/inbox:pe-5 group-hover/inbox:pe-5")}
         >
           <span className="min-w-0 flex-1 truncate">{title}</span>
           <span
@@ -1428,7 +1428,7 @@ function SnoozedSectionRow({
         <button
           type="button"
           aria-label={unsnoozeLabel}
-          className={cn(rowButtonClass(true), "right-1.5")}
+          className={cn(rowButtonClass(true), "end-1.5")}
           onClick={(event) => {
             event.preventDefault();
             event.stopPropagation();
@@ -1488,7 +1488,7 @@ function ArchivedSectionList({
     }
     if (filtered && query.isSuccess) {
       return (
-        <div className={cn(PANEL_ROW_CLASS, "pl-[2.375rem] text-caption text-faint-foreground")}>
+        <div className={cn(PANEL_ROW_CLASS, "ps-[2.375rem] text-caption text-faint-foreground")}>
           <span className="min-w-0 flex-1 truncate">{t(($) => $.filters.empty)}</span>
           <button
             type="button"
@@ -1521,7 +1521,7 @@ function ArchivedSectionList({
         <button
           type="button"
           disabled={query.isFetchingNextPage}
-          className={cn(PANEL_ROW_CLASS, panelRowStateClass(false), "pl-[2.375rem] text-caption disabled:opacity-50")}
+          className={cn(PANEL_ROW_CLASS, panelRowStateClass(false), "ps-[2.375rem] text-caption disabled:opacity-50")}
           onClick={() => void query.fetchNextPage()}
         >
           {query.isFetchingNextPage
@@ -1601,7 +1601,7 @@ function ArchivedSectionRow({
             if (item.issue_id) requestLanding(item.issue_id);
           }}
           aria-current={active ? "page" : undefined}
-          className={cn(ISSUE_ROW_LINK_CLASS, "gap-2.5 group-focus-within/inbox:pr-5 group-hover/inbox:pr-5")}
+          className={cn(ISSUE_ROW_LINK_CLASS, "gap-2.5 group-focus-within/inbox:pe-5 group-hover/inbox:pe-5")}
         >
           <span className="min-w-0 flex-1 truncate text-muted-foreground">{title}</span>
           <span className="shrink-0 text-caption tabular-nums text-faint-foreground group-hover/inbox:invisible group-focus-within/inbox:invisible">
@@ -1613,7 +1613,7 @@ function ArchivedSectionRow({
         <button
           type="button"
           aria-label={restoreLabel}
-          className={cn(rowButtonClass(true), "right-1.5")}
+          className={cn(rowButtonClass(true), "end-1.5")}
           onClick={(event) => {
             event.preventDefault();
             event.stopPropagation();
@@ -1733,7 +1733,7 @@ function InboxRowCard({
         </AppLink>
         {/* The card is a fixed w-72: labelled actions past Open overflow it in most locales. */}
         {hasIconActions && (
-          <div className="ml-auto flex items-center gap-0.5">
+          <div className="ms-auto flex items-center gap-0.5">
             {onToggleRead && (
               <IconButton
                 label={tInbox(($) => (unread ? $.context_menu.mark_read : $.context_menu.mark_unread))}

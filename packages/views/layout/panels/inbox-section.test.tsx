@@ -366,8 +366,8 @@ describe("InboxSection", () => {
     const link = screen.getByRole("link", { name: /^Read one/ });
     expect(link.lastElementChild).toContainElement(within(link).getByTestId("agents"));
     const [read, unread] = rows().map((row) => row.querySelector("[data-mc='nav-item']"));
-    expect(read).toHaveClass("pr-2");
-    expect(unread).not.toHaveClass("pr-2");
+    expect(read).toHaveClass("pe-2");
+    expect(unread).not.toHaveClass("pe-2");
     expect(unread!.querySelector("[data-mc='unread-dot']")).not.toBeNull();
   });
 

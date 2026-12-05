@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import pg from "pg";
 import { createTestApi } from "./helpers";
 
 for (const width of [320, 390, 1440]) {
@@ -199,6 +200,57 @@ test("Persian search controls keep their logical order on a narrow phone", async
     await end.getByRole("button", { name: "Clear search" }).click();
     await expect(field).toBeHidden();
   } finally {
+    await api.cleanup();
+  }
+});
+
+
+test("Persian Inbox actions and context menu use the trailing side", async ({ page, context, baseURL }) => {
+  if (!baseURL) throw new Error("A base URL is required");
+  const api = await createTestApi();
+  const db = new pg.Client(process.env.DATABASE_URL ?? "postgres://multica:multica@localhost:5432/multica?sslmode=disable");
+  await db.connect();
+  let notificationId: string | undefined;
+  try {
+    const [workspace] = await api.getWorkspaces();
+    if (!workspace) throw new Error("A workspace is required");
+    const user = await db.query('SELECT id FROM "user" WHERE email = $1', [api.getEmail()]);
+    const issue = await api.createIssue("RTL Inbox action test");
+    const notification = await db.query(
+      `INSERT INTO inbox_item (workspace_id, recipient_type, recipient_id, issue_id, type, title)
+       VALUES ($1, 'member', $2, $3, 'system', $4) RETURNING id`,
+      [workspace.id, user.rows[0].id, issue.id, "RTL Inbox action test"],
+    );
+    notificationId = notification.rows[0].id;
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await context.addCookies([{ name: "multica-locale", value: "fa", url: baseURL }]);
+    await page.addInitScript((token) => localStorage.setItem("multica_token", token), api.getToken()!);
+    await page.goto(`/${workspace.slug}/issues`, { waitUntil: "domcontentloaded" });
+    const row = page.locator("[data-inbox-row]").filter({ hasText: "RTL Inbox action test" });
+    await expect(row).toBeVisible({ timeout: 20000 });
+    await row.hover();
+    const archive = row.getByRole("button", { name: "Archive", exact: true });
+    const snooze = row.getByRole("button", { name: /Snooze/ });
+    await expect(archive).toBeVisible();
+    await expect(snooze).toBeVisible();
+    const archiveBox = await archive.boundingBox();
+    const snoozeBox = await snooze.boundingBox();
+    expect(archiveBox).not.toBeNull();
+    expect(snoozeBox).not.toBeNull();
+    expect(archiveBox!.x).toBeLessThan(snoozeBox!.x);
+    const rowBox = await row.boundingBox();
+    expect(rowBox).not.toBeNull();
+    await row.click({ button: "right", position: { x: rowBox!.width / 2, y: rowBox!.height / 2 } });
+    const menu = page.locator('[data-slot="context-menu-content"]');
+    await expect(menu).toBeVisible();
+    const menuBox = await menu.boundingBox();
+    expect(menuBox).not.toBeNull();
+    expect(menuBox!.x + menuBox!.width).toBeLessThanOrEqual(rowBox!.x + rowBox!.width / 2 + 2);
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeHidden();
+  } finally {
+    if (notificationId) await db.query("DELETE FROM inbox_item WHERE id = $1", [notificationId]);
+    await db.end();
     await api.cleanup();
   }
 });

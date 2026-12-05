@@ -392,7 +392,7 @@ export function ProjectsSection({
               onClick={() => useModalStore.getState().open("create-project")}
             >
               <Plus aria-hidden="true" />
-              <span className="min-w-0 flex-1 truncate text-left">
+              <span className="min-w-0 flex-1 truncate text-start">
                 {t(($) => $.panels.work.new_project)}
               </span>
             </button>
