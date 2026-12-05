@@ -192,7 +192,7 @@ export function ProjectDetailSkeleton({
               <div className="mb-2 flex items-center px-2 py-1">
                 <Skeleton className="h-3.5 w-20" />
               </div>
-              <div className="space-y-0.5 pl-2">
+              <div className="space-y-0.5 ps-2">
                 {Array.from({ length: PROJECT_SIDEBAR_PROPERTY_ROWS }, (_, i) => (
                   <div key={i} className="flex min-h-8 items-center gap-2">
                     <Skeleton className="h-3 w-16 shrink-0" />
@@ -205,7 +205,7 @@ export function ProjectDetailSkeleton({
               <div className="mb-2 flex items-center px-2 py-1">
                 <Skeleton className="h-3.5 w-16" />
               </div>
-              <div className="space-y-2 pl-2">
+              <div className="space-y-2 ps-2">
                 <Skeleton className="h-6 w-28" />
                 <Skeleton className="h-2 w-full rounded-full" />
               </div>
@@ -214,7 +214,7 @@ export function ProjectDetailSkeleton({
               <div className="mb-2 flex items-center px-2 py-1">
                 <Skeleton className="h-3.5 w-16" />
               </div>
-              <div className="space-y-2.5 pl-2">
+              <div className="space-y-2.5 ps-2">
                 {Array.from({ length: PROJECT_SIDEBAR_ACTIVITY_ROWS }, (_, i) => (
                   <Skeleton key={i} className="h-8 w-full" />
                 ))}

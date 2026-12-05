@@ -266,7 +266,7 @@ function ProjectBatchToolbar({
               onClear();
             }}
           >
-            <Pin className="mr-1 size-3.5" />
+            <Pin className="me-1 size-3.5" />
             {t(($) => $.page.pin)}
           </Button>
         )}
@@ -279,12 +279,12 @@ function ProjectBatchToolbar({
               onClear();
             }}
           >
-            <ArchiveRestore className="mr-1 size-3.5" />
+            <ArchiveRestore className="me-1 size-3.5" />
             {t(($) => $.page.restore)}
           </Button>
         ) : (
           <Button variant="ghost" size="sm" onClick={() => requestArchive(rows, { onArchived: onClear })}>
-            <Archive className="mr-1 size-3.5" />
+            <Archive className="me-1 size-3.5" />
             {t(($) => $.page.archive)}
           </Button>
         )}
@@ -295,7 +295,7 @@ function ProjectBatchToolbar({
             className="text-destructive hover:text-destructive"
             onClick={() => setConfirmDelete(true)}
           >
-            <Trash2 className="mr-1 size-3.5" />
+            <Trash2 className="me-1 size-3.5" />
             {t(($) => $.page.delete)}
           </Button>
         )}
@@ -770,7 +770,7 @@ export function ProjectsPage() {
 
   const showEmpty = !isLoading && projects.length === 0;
   const countBadge = (n: number) => (
-    <span className="ml-auto pl-3 text-caption text-muted-foreground">{n}</span>
+    <span className="ms-auto ps-3 text-caption text-muted-foreground">{n}</span>
   );
   const scopeLabels: Record<ProjectScope, string> = {
     all: t(($) => $.page.scope_all),

@@ -83,7 +83,7 @@ export function IssueAppsSection({ issueId }: { issueId: string }) {
                     </p>
                   )}
                 </div>
-                <span className="ml-auto shrink-0 pl-2 text-micro tabular-nums text-muted-foreground">
+                <span className="ms-auto shrink-0 ps-2 text-micro tabular-nums text-muted-foreground">
                   {t(($) => $.app_calls.calls_count, { count: group.calls.length })}
                 </span>
               </div>
