@@ -541,7 +541,7 @@ export function AgentDropdown({
       triggerRender={
         <button
           type="button"
-          className="flex items-center gap-1.5 rounded-md px-1.5 py-1 -ml-1 cursor-pointer outline-none transition-colors hover:bg-accent aria-expanded:bg-accent"
+          className="flex items-center gap-1.5 rounded-md px-1.5 py-1 -ms-1 cursor-pointer outline-none transition-colors hover:bg-accent aria-expanded:bg-accent"
         />
       }
       trigger={
@@ -878,7 +878,7 @@ function SessionDropdown({
           isConfirmingAction && "bg-destructive/5 hover:bg-destructive/5",
         )}
       >
-        {isCurrent && <span className="absolute left-0 top-1.5 bottom-1.5 w-0.5 rounded-full bg-brand" />}
+        {isCurrent && <span className="absolute start-0 top-1.5 bottom-1.5 w-0.5 rounded-full bg-brand" />}
         {agent ? (
           <ActorAvatar
             actorType="agent"
@@ -903,13 +903,13 @@ function SessionDropdown({
             </div>
           ) : (
             <div
-              className={cn("truncate text-body", (showUnread || showCompleted) && !isRunning && "font-medium")}
+              className={cn("truncate text-body rtl:[--history-fade-direction:left]", (showUnread || showCompleted) && !isRunning && "font-medium")}
               style={{
-                maskImage: "linear-gradient(to right, black calc(100% - 18px), transparent)",
-                WebkitMaskImage: "linear-gradient(to right, black calc(100% - 18px), transparent)",
+                maskImage: "linear-gradient(to var(--history-fade-direction, right), black calc(100% - 18px), transparent)",
+                WebkitMaskImage: "linear-gradient(to var(--history-fade-direction, right), black calc(100% - 18px), transparent)",
               }}
             >
-              {titleText}
+              <bdi dir="auto">{titleText}</bdi>
             </div>
           )}
         </div>

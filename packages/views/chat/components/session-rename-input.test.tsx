@@ -29,6 +29,10 @@ describe("SessionRenameInput", () => {
     onCancel.mockReset();
   });
 
+  it("uses the title text to choose its writing direction", () => {
+    expect(renderInput()).toHaveAttribute("dir", "auto");
+  });
+
   it.each([
     ["standard composition signal", { isComposing: true, keyCode: 13 }],
     ["Safari composition signal", { isComposing: false, keyCode: 229 }],

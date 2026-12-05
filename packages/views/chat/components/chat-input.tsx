@@ -860,7 +860,7 @@ export function ChatInput({
           <div className="flex min-w-0 items-center px-3 pt-2">
             <span
               data-slot="chat-page-context"
-              className="inline-flex h-6 min-w-0 max-w-full items-center gap-1.5 rounded-md bg-surface-raised pr-0.5 pl-2 text-caption ring-1 ring-surface-border"
+              className="inline-flex h-6 min-w-0 max-w-full items-center gap-1.5 rounded-md bg-surface-raised pe-0.5 ps-2 text-caption ring-1 ring-surface-border"
             >
               <Scan aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
               <span className="shrink-0 font-medium text-foreground">{attachedPage.label}</span>
@@ -959,7 +959,7 @@ export function ChatInput({
             aria-hidden={voice.showStrip || undefined}
             inert={voice.showStrip}
             className={cn(
-              "absolute bottom-1.5 left-1.5 flex items-center gap-1 transition-opacity duration-150 motion-reduce:transition-none",
+              "absolute bottom-1.5 start-1.5 flex items-center gap-1 transition-opacity duration-150 motion-reduce:transition-none",
               voice.showStrip && "pointer-events-none opacity-0",
             )}
           >
@@ -981,7 +981,7 @@ export function ChatInput({
           aria-hidden={voice.showStrip || undefined}
           inert={voice.showStrip}
           className={cn(
-            "absolute bottom-1 right-1.5 flex items-center gap-1 transition-opacity duration-150 motion-reduce:transition-none",
+            "absolute bottom-1 end-1.5 flex items-center gap-1 transition-opacity duration-150 motion-reduce:transition-none",
             voice.showStrip && "pointer-events-none opacity-0",
           )}
         >

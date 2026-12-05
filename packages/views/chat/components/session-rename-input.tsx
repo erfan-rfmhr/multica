@@ -60,6 +60,7 @@ export function SessionRenameInput({
     <input
       ref={inputRef}
       type="text"
+      dir="auto"
       value={value}
       maxLength={200}
       aria-label={t(($) => $.session_history.row_rename_aria)}

@@ -110,7 +110,7 @@ export function ChatBarHistory({
                       onSelect(session);
                       setOpen(false);
                     }}
-                    className="flex h-8 w-full min-w-0 cursor-pointer items-center gap-2 rounded-md px-2 text-left text-body outline-none transition-colors hover:bg-accent/60 focus-visible:bg-accent/60"
+                    className="flex h-8 w-full min-w-0 cursor-pointer items-center gap-2 rounded-md px-2 text-start text-body outline-none transition-colors hover:bg-accent/60 focus-visible:bg-accent/60"
                   >
                     <span aria-hidden className="flex size-3.5 shrink-0 items-center justify-center">
                       {running ? (

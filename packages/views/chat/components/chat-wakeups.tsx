@@ -317,7 +317,7 @@ export function ChatWakeupStrip({ sessionId, wakeups }: { sessionId: string | nu
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger
             aria-label={label}
-            className="flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 rounded-sm py-0.5 text-left outline-none focus-visible:ring-1 focus-visible:ring-brand"
+            className="flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 rounded-sm py-0.5 text-start outline-none focus-visible:ring-1 focus-visible:ring-brand"
           >
             <AlarmClock aria-hidden className={cn("size-3.5 shrink-0", !urgent && "text-brand")} />
             <span className="min-w-0 truncate">
